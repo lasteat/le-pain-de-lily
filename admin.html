@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Le Pain de Lily</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lobster&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D2B6E;--red:#D2232A;--tint:#F4F6FB;--line:#DCE1EE;--muted:#5B6488;--ok:#1E7B4A}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Figtree,"Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--tint)}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px double var(--red);display:flex;align-items:center;gap:12px;padding:10px 20px}
+.top img{width:40px;height:40px;border-radius:50%}
+.top b{font:400 24px Lobster,cursive}
+.top b em{font-style:normal;color:var(--red)}
+.top .sp{flex:1}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:20px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 4px}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--tint)}
+.btn--red{background:var(--red);border-color:var(--red);color:#fff}
+.btn--red:hover{background:#b51d23}
+.btn--small{min-height:36px;padding:0 12px;font-size:14px}
+.btn--ghost{border-color:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.login{max-width:420px;margin:8vh auto}
+.login .field{margin-bottom:14px}
+.msg{margin-top:12px;font-size:14px}
+.msg.err{color:var(--red)}
+.msg.ok{color:var(--ok)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.cats button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+.cats button[aria-selected=true]{border-color:var(--red);color:var(--red);font-weight:700}
+.cats small{color:var(--muted);font-weight:400}
+.item{display:grid;grid-template-columns:150px 1fr;gap:18px;margin-bottom:14px}
+.item.nophoto{grid-template-columns:1fr}
+.item.hidden{opacity:.6}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--tint);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--muted);cursor:pointer}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(29,43,110,.85);color:#fff;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:600}
+.ph.wide{aspect-ratio:12/5;background:#3a2a1e;color:#fff}
+.ph.wide img{object-fit:contain}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:6px}
+.row .price{width:140px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);min-height:44px;cursor:pointer;margin:0}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.state{font-size:13px;color:var(--ok);min-height:20px}
+.state.err{color:var(--red)}
+.banner{background:#FFF6DD;border:1px solid #F4C95D;border-radius:14px;padding:16px 20px;margin-bottom:18px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.slot .ph{aspect-ratio:4/3;margin-bottom:8px}
+.slot b{display:block}
+.days{display:flex;flex-wrap:wrap;gap:4px 14px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.save-bar{display:flex;align-items:center;gap:12px;margin-top:18px}
+.hidden-el{display:none!important}
+.lang{font-size:11px;font-weight:700;background:var(--tint);border-radius:4px;padding:1px 5px;margin-left:4px;color:var(--ink)}
+@media (max-width:720px){
+  .item{grid-template-columns:1fr}
+  .item .ph{max-width:240px}
+  .grid3,.form2{grid-template-columns:1fr}
+  .top b{font-size:20px}
+  .top .muted{display:none}
+  .top{padding:8px 12px;gap:8px}
+  .top img{width:34px;height:34px}
+  .top .btn--small{padding:0 10px;font-size:13px;white-space:nowrap}
+  .top b{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="logo.png" alt="">
+  <b>Le Pain <em>de Lily</em></b><span class="muted">· admin</span>
+  <span class="sp"></span>
+  <a class="btn btn--small" href="index.html" target="_blank" rel="noopener">Voir le site</a>
+  <button class="btn btn--small btn--ghost hidden-el" id="logout">Se déconnecter</button>
+</header>
+
+<main class="wrap">
+  <!-- Connexion -->
+  <section id="v-login" class="login card hidden-el">
+    <h1>Connexion</h1>
+    <p class="muted">Espace réservé à la boulangerie pour changer la carte, les prix, les photos et les infos du site.</p>
+    <form id="f-login">
+      <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="pass">Mot de passe</label><input id="pass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn--red" type="submit" style="width:100%">Se connecter</button>
+      <p style="text-align:center;margin:12px 0 0"><button class="btn btn--small btn--ghost" type="button" id="forgot">Mot de passe oublié ?</button></p>
+      <p class="msg" id="login-msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Configuration manquante -->
+  <section id="v-setup" class="login card hidden-el">
+    <h1>Admin pas encore branché</h1>
+    <p>Il manque la clé web Firebase (projet « lasteat-web-creation »). Elle se colle une seule fois dans ce fichier, à la ligne <code>API_KEY</code>.</p>
+    <p class="muted">Le site, lui, fonctionne déjà : il affiche la carte de départ.</p>
+  </section>
+
+  <!-- Admin -->
+  <section id="v-app" class="hidden-el">
+    <h1>Bonjour 👋</h1>
+    <p class="muted" id="who" style="margin-top:0"></p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="menu">La carte et les prix</button>
+      <button role="tab" aria-selected="false" data-tab="photos">Photos du site</button>
+      <button role="tab" aria-selected="false" data-tab="infos">Infos et horaires</button>
+    </div>
+
+    <div id="t-menu">
+      <div class="banner hidden-el" id="import-banner">
+        <b>La carte n'est pas encore dans l'admin.</b>
+        <p style="margin:6px 0 12px">Le site affiche pour l'instant la carte de départ. Un clic la copie ici, avec ses photos et ses prix, pour la modifier ensuite.</p>
+        <button class="btn btn--red" id="import">Importer la carte actuelle</button>
+        <span class="state" id="import-state"></span>
+      </div>
+      <div class="cats" id="cats" role="tablist"></div>
+      <p class="muted" id="cat-help"></p>
+      <div id="items"></div>
+      <button class="btn" id="add">+ Ajouter un article</button>
+    </div>
+
+    <div id="t-photos" class="hidden-el">
+      <p class="muted">Les grandes photos du site. Cliquez sur une photo pour la remplacer : elle est allégée automatiquement avant l'envoi.</p>
+      <div class="slots" id="slots"></div>
+    </div>
+
+    <div id="t-infos" class="hidden-el card">
+      <h2>Contacts</h2>
+      <div class="form2">
+        <div><label for="c-phone">Téléphone</label><input id="c-phone" type="text"></div>
+        <div><label for="c-whatsapp">WhatsApp (numéro, chiffres seulement)</label><input id="c-whatsapp" type="text" inputmode="numeric"></div>
+        <div><label for="c-email">E-mail</label><input id="c-email" type="email"></div>
+        <div><label for="c-instagram">Instagram (sans @)</label><input id="c-instagram" type="text"></div>
+        <div><label for="c-facebook">Page Facebook (adresse)</label><input id="c-facebook" type="url"></div>
+        <div><label for="c-address">Adresse</label><input id="c-address" type="text"></div>
+      </div>
+      <h2 style="margin-top:24px">Horaires</h2>
+      <div class="form2">
+        <div><label for="h-from">Ouverture (heure)</label><input id="h-from" type="number" min="0" max="23"></div>
+        <div><label for="h-to">Fermeture (heure)</label><input id="h-to" type="number" min="1" max="24"></div>
+      </div>
+      <p class="muted" style="margin:12px 0 4px">Jours d'ouverture</p>
+      <div class="days" id="days"></div>
+      <p class="muted">Ces horaires pilotent le badge « Ouvert / Fermé » en haut du site. Le tableau des horaires affiché plus bas sur le site se change avec Tiphaine.</p>
+      <div class="save-bar"><button class="btn btn--red" id="save-infos">Enregistrer</button><span class="state" id="infos-state"></span></div>
+    </div>
+  </section>
+</main>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" class="hidden-el">
+
+<script src="data.js"></script>
+<script type="module">
+/* ---------- Réglages ----------
+   API_KEY : clé web Firebase du projet « lasteat-web-creation » (publique par nature, la même
+   que celle du site de L'Instant Présent). Console Firebase → Paramètres du projet → Vos applications. */
+const API_KEY = "AIzaSyAdAN4IpXKDaHm8ht-H7tDsfeq0rmDBavs";
+const RID = "le-pain-de-lily";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const $ = s => document.querySelector(s);
+const show = (id, on = true) => $(id).classList.toggle("hidden-el", !on);
+
+if (!API_KEY) { show("#v-setup"); throw new Error("API_KEY manquante"); }
+
+const app = initializeApp({
+  apiKey: API_KEY,
+  authDomain: "lasteat-web-creation.firebaseapp.com",
+  projectId: "lasteat-web-creation",
+  storageBucket: "lasteat-web-creation.firebasestorage.app",
+  messagingSenderId: "100094435461",
+  appId: "1:100094435461:web:4c435529bac50ca76ac9ec"
+});
+const auth = getAuth(app), db = getFirestore(app), storage = getStorage(app);
+const itemsCol = collection(db, "restaurants", RID, "menuItems");
+const profileRef = doc(db, "restaurants", RID, "public", "profile");
+
+/* Les rubriques de la carte, dans l'ordre du site */
+const CATS = [
+  {id:"comptoir", label:"Le comptoir", photo:"square", per:true, help:"Viennoiseries, pains et gâteaux. Prix vide = « prix du jour »."},
+  {id:"petit-dejeuner", label:"Petit-déjeuner", noTr:true, list:true, help:"Le nom de la formule, puis ce qu'elle contient, séparé par des virgules."},
+  {id:"baguette", label:"Sandwichs baguette", photo:"wide", hot:true, desc:true},
+  {id:"panini", label:"Paninis", photo:"wide", hot:true, desc:true},
+  {id:"tartines", label:"Tartines", hot:true, desc:true, help:"La photo de cette rubrique se change dans « Photos du site »."},
+  {id:"salades", label:"Salades", hot:true, desc:true},
+  {id:"cafes", label:"Cafés", cold:true, help:"Prix chaud, et prix glacé (vide = pas de version glacée)."},
+  {id:"boissons", label:"Boissons fraîches"},
+  {id:"smoothies", label:"Smoothies"}
+];
+const SLOTS = [
+  {k:"hero1", label:"Haut de page, photo 1"}, {k:"hero2", label:"Haut de page, photo 2"},
+  {k:"breakfast", label:"Petit-déjeuner"}, {k:"lunch1", label:"Bandeau du midi, photo 1"},
+  {k:"lunch2", label:"Bandeau du midi, photo 2"}, {k:"toast", label:"Tartines"},
+  {k:"shop", label:"La boutique (Nous trouver)"}
+];
+const DAYS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+
+let items = [], profile = {}, cat = CATS[0].id;
+
+/* ---------- Connexion ---------- */
+const loginMsg = (t, ok) => { const m = $("#login-msg"); m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); };
+$("#f-login").addEventListener("submit", async e => {
+  e.preventDefault(); loginMsg("Connexion…", true);
+  try { await signInWithEmailAndPassword(auth, $("#email").value.trim(), $("#pass").value); }
+  catch (err) { loginMsg(err.code === "auth/too-many-requests" ? "Trop d'essais, réessayez dans quelques minutes." : "E-mail ou mot de passe incorrect."); }
+});
+$("#forgot").addEventListener("click", async () => {
+  const em = $("#email").value.trim();
+  if (!em) return loginMsg("Écrivez d'abord votre e-mail ci-dessus.");
+  try { await sendPasswordResetEmail(auth, em); loginMsg("Un e-mail pour choisir un nouveau mot de passe vient d'être envoyé.", true); }
+  catch { loginMsg("Impossible d'envoyer l'e-mail. Vérifiez l'adresse."); }
+});
+$("#logout").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, async user => {
+  show("#logout", !!user);
+  if (!user) { show("#v-app", false); show("#v-login"); return; }
+  let u = null;
+  try { const s = await getDoc(doc(db, "users", user.uid)); u = s.exists() ? s.data() : null; } catch {}
+  const allowed = u && u.active === true && (u.role === "super_admin" || u.restaurantId === RID);
+  if (!allowed) { await signOut(auth); show("#v-login"); loginMsg("Ce compte n'a pas accès à l'admin du Pain de Lily."); return; }
+  show("#v-login", false); show("#v-app");
+  $("#who").textContent = "Connecté : " + user.email;
+  await loadAll();
+});
+
+/* ---------- Données ---------- */
+async function loadAll() {
+  const [snap, prof] = await Promise.all([getDocs(itemsCol), getDoc(profileRef)]);
+  items = snap.docs.map(d => ({id: d.id, ...d.data()}));
+  profile = prof.exists() ? prof.data() : {};
+  show("#import-banner", items.length === 0);
+  renderCats(); renderItems(); renderSlots(); renderInfos();
+}
+const sorted = c => items.filter(i => i.categoryId === c).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+/* Photo : réduite à 1400 px et convertie en WebP avant l'envoi */
+function pickFile() {
+  return new Promise(res => {
+    const f = $("#file"); f.value = "";
+    f.onchange = () => res(f.files[0] || null);
+    f.click();
+  });
+}
+async function shrink(file, max = 1400) {
+  const bmp = await createImageBitmap(file);
+  const r = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * r); c.height = Math.round(bmp.height * r);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise(res => c.toBlob(res, "image/webp", 0.8));
+}
+async function upload(file, folder) {
+  const blob = await shrink(file);
+  const r = ref(storage, `restaurants/${RID}/${folder}/${Date.now()}.webp`);
+  await uploadBytes(r, blob, {contentType: "image/webp", cacheControl: "public,max-age=31536000"});
+  return await getDownloadURL(r);
+}
+
+/* ---------- La carte ---------- */
+function renderCats() {
+  const box = $("#cats"); box.innerHTML = "";
+  CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", c.id === cat);
+    b.textContent = c.label + " ";
+    const n = document.createElement("small"); n.textContent = `(${sorted(c.id).length})`; b.append(n);
+    b.onclick = () => { cat = c.id; renderCats(); renderItems(); };
+    box.append(b);
+  });
+  $("#cat-help").textContent = CATS.find(c => c.id === cat).help || "";
+}
+function field(label, value, opts = {}) {
+  const w = document.createElement("div");
+  const id = "f" + Math.random().toString(36).slice(2);
+  const l = document.createElement("label"); l.htmlFor = id; l.textContent = label;
+  if (opts.lang) { const s = document.createElement("span"); s.className = "lang"; s.textContent = opts.lang; l.append(s); }
+  const el = document.createElement(opts.area ? "textarea" : "input");
+  if (!opts.area) el.type = opts.type || "text";
+  if (opts.type === "number") { el.min = 0; el.step = 1; el.inputMode = "numeric"; }
+  el.id = id; el.value = value ?? "";
+  w.append(l, el); w.input = el;
+  if (opts.cls) w.className = opts.cls;
+  return w;
+}
+function renderItems() {
+  const c = CATS.find(x => x.id === cat), box = $("#items"); box.innerHTML = "";
+  const list = sorted(cat);
+  if (!list.length) box.innerHTML = `<p class="muted">Aucun article dans cette rubrique.</p>`;
+  list.forEach((it, idx) => box.append(itemCard(it, c, idx, list)));
+}
+function itemCard(it, c, idx, list) {
+  const card = document.createElement("article");
+  card.className = "card item" + (c.photo ? "" : " nophoto") + (it.active === false ? " hidden" : "");
+  const s = document.createElement("div"); s.className = "state"; s.setAttribute("role", "status");
+  const st = (t, err) => { s.textContent = t; s.classList.toggle("err", !!err); };
+  let photoUrl = it.imageUrl || "";
+  if (c.photo) {
+    const ph = document.createElement("div");
+    ph.className = "ph" + (c.photo === "wide" ? " wide" : ""); ph.tabIndex = 0; ph.setAttribute("role", "button");
+    ph.setAttribute("aria-label", "Changer la photo");
+    const paint = () => {
+      ph.textContent = photoUrl ? "" : "Ajouter une photo";
+      if (photoUrl) { const im = document.createElement("img"); im.alt = ""; im.src = photoUrl; const sp = document.createElement("span"); sp.textContent = "Changer la photo"; ph.append(im, sp); }
+    };
+    paint();
+    const choose = async () => {
+      const f = await pickFile(); if (!f) return;
+      ph.textContent = "Envoi de la photo…";
+      try { photoUrl = await upload(f, "menu"); await updateDoc(doc(itemsCol, it.id), {imageUrl: photoUrl, updatedAt: serverTimestamp()}); it.imageUrl = photoUrl; st("Photo enregistrée ✓"); }
+      catch { st("La photo n'a pas pu être envoyée.", true); }
+      paint();
+    };
+    ph.onclick = choose; ph.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } };
+    card.append(ph);
+  }
+  const body = document.createElement("div");
+  const i18n = it.i18n || {};
+  let nFr, nEn, nTh, dFr, dEn, dTh;
+  if (c.noTr) {
+    nFr = field("Nom de la formule", it.name);
+    body.append(nFr);
+  } else {
+    const g = document.createElement("div"); g.className = "grid3";
+    nFr = field("Nom", it.name, {lang:"FR"}); nEn = field("Nom", i18n.en?.name, {lang:"EN"}); nTh = field("Nom", i18n.th?.name, {lang:"TH"});
+    g.append(nFr, nEn, nTh); body.append(g);
+  }
+  if (c.desc || c.list) {
+    const g = document.createElement("div"); g.className = "grid3";
+    const lab = c.list ? "Contenu" : "Description";
+    dFr = field(lab, it.description, {lang:"FR", area:true}); dEn = field(lab, i18n.en?.description, {lang:"EN", area:true}); dTh = field(lab, i18n.th?.description, {lang:"TH", area:true});
+    g.append(dFr, dEn, dTh); body.append(g);
+  }
+  const row = document.createElement("div"); row.className = "row";
+  const pr = field(c.cold ? "Prix chaud (฿)" : "Prix (฿)", it.price, {type:"number", cls:"price"}); row.append(pr);
+  let pc, hot, per;
+  if (c.cold) { pc = field("Prix glacé (฿)", it.priceCold, {type:"number", cls:"price"}); row.append(pc); }
+  const chk = (label, val) => { const l = document.createElement("label"); l.className = "chk"; const i = document.createElement("input"); i.type = "checkbox"; i.checked = !!val; const t = document.createElement("span"); t.textContent = label; l.append(i, t); row.append(l); return i; };
+  if (c.hot) hot = chk("Pimenté 🌶", it.spicy);
+  if (c.per) per = chk("Prix à la part", it.perSlice);
+  const vis = chk("Visible sur le site", it.active !== false);
+  const act = document.createElement("div"); act.className = "actions";
+  const mk = (txt, cls, fn, dis) => { const b = document.createElement("button"); b.className = "btn btn--small " + (cls || ""); b.textContent = txt; b.onclick = fn; b.disabled = !!dis; act.append(b); return b; };
+  mk("↑", "", () => move(list, idx, -1), idx === 0).setAttribute("aria-label", "Monter");
+  mk("↓", "", () => move(list, idx, 1), idx === list.length - 1).setAttribute("aria-label", "Descendre");
+  mk("Supprimer", "btn--ghost", async () => {
+    if (!confirm(`Supprimer « ${it.name} » de la carte ?\n\nPour seulement le cacher, décochez plutôt « Visible sur le site ».`)) return;
+    try { await deleteDoc(doc(itemsCol, it.id)); items = items.filter(x => x.id !== it.id); renderCats(); renderItems(); }
+    catch { st("Pas supprimé : vérifiez la connexion internet.", true); }
+  });
+  const save = mk("Enregistrer", "btn--red", async () => {
+    const num = el => el.input.value.trim() === "" ? null : Math.round(Number(el.input.value));
+    const data = {name: nFr.input.value.trim(), price: num(pr), active: vis.checked, updatedAt: serverTimestamp()};
+    if (!c.noTr) data.i18n = {en: {name: nEn.input.value.trim(), description: dEn ? dEn.input.value.trim() : ""}, th: {name: nTh.input.value.trim(), description: dTh ? dTh.input.value.trim() : ""}};
+    else if (dEn) data.i18n = {en: {description: dEn.input.value.trim()}, th: {description: dTh.input.value.trim()}};
+    if (dFr) data.description = dFr.input.value.trim();
+    if (pc) data.priceCold = num(pc);
+    if (hot) data.spicy = hot.checked;
+    if (per) data.perSlice = per.checked;
+    if (!data.name) return st("Le nom est obligatoire.", true);
+    save.disabled = true;
+    try { await updateDoc(doc(itemsCol, it.id), data); Object.assign(it, data); card.classList.toggle("hidden", !data.active); st("Enregistré ✓ Visible sur le site tout de suite."); }
+    catch { st("Pas enregistré : vérifiez la connexion internet.", true); }
+    save.disabled = false;
+  });
+  row.append(act);
+  body.append(row, s);
+  card.append(body);
+  return card;
+}
+async function move(list, idx, dir) {
+  const a = list[idx], b = list[idx + dir]; if (!b) return;
+  list.forEach((x, i) => x.order = i);           // renumérote la rubrique, puis échange les deux
+  [a.order, b.order] = [b.order, a.order];
+  const batch = writeBatch(db);
+  list.forEach(x => batch.update(doc(itemsCol, x.id), {order: x.order}));
+  await batch.commit(); renderItems();
+}
+$("#add").addEventListener("click", async () => {
+  const list = sorted(cat);
+  const data = {categoryId: cat, name: "Nouvel article", description: "", price: null, active: false, order: list.length ? Math.max(...list.map(x => x.order ?? 0)) + 1 : 0, imageUrl: "", createdAt: serverTimestamp()};
+  const r = await addDoc(itemsCol, data);
+  items.push({id: r.id, ...data}); renderCats(); renderItems();
+  const last = $("#items").lastElementChild; last?.scrollIntoView({behavior: "smooth", block: "center"});
+  last?.querySelector("input[type=text]")?.select();
+});
+
+/* Import de la carte de départ (data.js) dans la base */
+$("#import").addEventListener("click", async () => {
+  const L = window.LILY, b = writeBatch(db), btn = $("#import");
+  const T = o => ({en: {name: o.en}, th: {name: o.th}});
+  const add = (catId, order, d) => b.set(doc(itemsCol), {categoryId: catId, order, active: true, description: "", imageUrl: "", price: null, ...d, createdAt: serverTimestamp()});
+  L.GOODS.forEach((g, i) => add("comptoir", i, {name: g.n.fr, i18n: T(g.n), price: g.p, perSlice: !!g.per, imageUrl: `photos/${g.img}.jpg`}));
+  L.BREAKFAST.forEach((f, i) => add("petit-dejeuner", i, {name: f.n, price: f.p, description: f.i.fr.join(", "), i18n: {en: {description: f.i.en.join(", ")}, th: {description: f.i.th.join(", ")}}}));
+  const map = {baguette: "baguette", panini: "panini", toast: "tartines", salad: "salades"};
+  L.LUNCH.forEach(g => g.items.forEach((it, i) => add(map[g.g], i, {
+    name: it.n.fr, price: it.p, spicy: !!it.hot, imageUrl: it.img ? `photos/${it.img}.jpg` : "",
+    description: it.d?.fr || "", i18n: {en: {name: it.n.en, description: it.d?.en || ""}, th: {name: it.n.th, description: it.d?.th || ""}}
+  })));
+  L.COFFEE.forEach((c, i) => add("cafes", i, {name: c.n.fr, i18n: T(c.n), price: c.hot, priceCold: c.cold}));
+  L.SOFT.forEach((s, i) => add("boissons", i, {name: s.n.fr, i18n: T(s.n), price: s.p}));
+  L.SMOOTHIES.forEach((s, i) => add("smoothies", i, {name: s.n.fr, i18n: T(s.n), price: s.p}));
+  b.set(profileRef, {name: "Le Pain de Lily", photos: L.PHOTOS, contact: L.CONTACT, hours: L.OPEN, updatedAt: serverTimestamp()}, {merge: true});
+  btn.disabled = true; $("#import-state").textContent = "Import…";
+  try { await b.commit(); await loadAll(); }
+  catch { const s = $("#import-state"); s.textContent = "L'import n'a pas marché : ce compte n'a peut-être pas le droit d'écrire."; s.classList.add("err"); btn.disabled = false; }
+});
+
+/* ---------- Photos du site ---------- */
+function renderSlots() {
+  const box = $("#slots"); box.innerHTML = "";
+  const photos = {...window.LILY.PHOTOS, ...(profile.photos || {})};
+  SLOTS.forEach(sl => {
+    const w = document.createElement("div"); w.className = "card slot";
+    const ph = document.createElement("div"); ph.className = "ph"; ph.tabIndex = 0; ph.setAttribute("role", "button"); ph.setAttribute("aria-label", "Remplacer : " + sl.label);
+    const im = document.createElement("img"); im.alt = ""; im.src = photos[sl.k];
+    const sp = document.createElement("span"); sp.textContent = "Remplacer";
+    ph.append(im, sp);
+    const b = document.createElement("b"); b.textContent = sl.label;
+    const st = document.createElement("div"); st.className = "state";
+    const choose = async () => {
+      const f = await pickFile(); if (!f) return;
+      st.textContent = "Envoi…"; st.classList.remove("err");
+      try {
+        const url = await upload(f, "branding");
+        await setDoc(profileRef, {photos: {[sl.k]: url}, updatedAt: serverTimestamp()}, {merge: true});
+        profile.photos = {...(profile.photos || {}), [sl.k]: url};
+        im.src = url; st.textContent = "Enregistré ✓";
+      } catch { st.textContent = "La photo n'a pas pu être envoyée."; st.classList.add("err"); }
+    };
+    ph.onclick = choose; ph.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } };
+    w.append(ph, b, st); box.append(w);
+  });
+}
+
+/* ---------- Infos et horaires ---------- */
+const CK = ["phone","whatsapp","email","instagram","facebook","address"];
+function renderInfos() {
+  const c = {...window.LILY.CONTACT, ...(profile.contact || {})}, h = {...window.LILY.OPEN, ...(profile.hours || {})};
+  CK.forEach(k => $("#c-" + k).value = c[k] || "");
+  $("#h-from").value = h.from; $("#h-to").value = h.to;
+  const box = $("#days"); box.innerHTML = "";
+  [1,2,3,4,5,6,0].forEach(d => {
+    const l = document.createElement("label"); l.className = "chk";
+    const i = document.createElement("input"); i.type = "checkbox"; i.value = d; i.checked = h.days.map(Number).includes(d);
+    const t = document.createElement("span"); t.textContent = DAYS[d];
+    l.append(i, t); box.append(l);
+  });
+}
+$("#save-infos").addEventListener("click", async () => {
+  const st = $("#infos-state"), contact = {};
+  CK.forEach(k => contact[k] = $("#c-" + k).value.trim());
+  contact.instagram = contact.instagram.replace(/^@/, "");
+  const hours = {from: Number($("#h-from").value) || 8, to: Number($("#h-to").value) || 16, days: [...document.querySelectorAll("#days input:checked")].map(i => Number(i.value))};
+  try { await setDoc(profileRef, {contact, hours, updatedAt: serverTimestamp()}, {merge: true}); profile.contact = contact; profile.hours = hours; st.textContent = "Enregistré ✓"; st.classList.remove("err"); }
+  catch { st.textContent = "Pas enregistré : vérifiez la connexion internet."; st.classList.add("err"); }
+});
+
+/* ---------- Onglets ---------- */
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["menu","photos","infos"].forEach(t => show("#t-" + t, t === b.dataset.tab));
+}));
+</script>
+</body>
+</html>
