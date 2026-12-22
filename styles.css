@@ -405,3 +405,4 @@ p{margin:0}
 .formula .out{background:#fff;color:var(--ink)}
 .is-out .price,.is-out td:not(:first-child){text-decoration:line-through;opacity:.55}
 .is-out figure img,.is-out .thumb{filter:grayscale(.8);opacity:.7}
+.facts #rating{font-size:inherit;color:inherit}
