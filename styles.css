@@ -164,6 +164,18 @@ p{margin:0}
 .row b{font-weight:700}
 .row p{grid-column:1;color:var(--muted);font-size:15px}
 .row .price{grid-column:2;grid-row:1}
+/* Photo facultative d'un article (ajoutée dans l'admin) */
+.thumb{width:88px;height:88px;object-fit:cover;border-radius:10px;flex:none}
+.row.has-img,.formula.has-img{grid-template-columns:88px minmax(0,1fr) auto;column-gap:18px;align-items:center}
+.has-img>.thumb{grid-column:1;grid-row:1/span 2}
+.has-img>b,.has-img>h3{grid-column:2;grid-row:1}
+.row.has-img .price,.formula.has-img .price{grid-column:3;grid-row:1}
+.row.has-img p,.formula.has-img p{grid-column:2/-1;grid-row:2;align-self:start}
+.row.has-img:not(:has(p))>*{grid-row:1}
+.drinks .thumb{width:60px;height:60px}
+.drinks .row.has-img{grid-template-columns:60px minmax(0,1fr) auto;column-gap:14px}
+.coffee .cell{display:flex;align-items:center;gap:14px;white-space:normal}
+.good img.good__logo{object-fit:contain;padding:18%}
 .chili{margin-left:6px;font-size:14px}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
 .split figure{margin:0;overflow:hidden;border-radius:6px;aspect-ratio:1/1}

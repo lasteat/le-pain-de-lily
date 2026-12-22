@@ -115,9 +115,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const $ = s => document.querySelector(s);
 let lang = "fr";
 
-function price(p){ return lang === "th" ? `${p} บาท` : `${p} ฿`; }
+function price(p){ if (p == null || p === "") return ""; return lang === "th" ? `${p} บาท` : `${p} ฿`; }
 /* Une photo : nom court (« croissant ») = fichier du site ; sinon chemin ou adresse complète (photo envoyée dans l'admin) */
 function pic(x){ x = String(x || ""); return /[/.]/.test(x) ? x : `photos/${x}.jpg`; }
+/* Petite photo facultative à gauche d'une ligne de la carte */
+const thumb = (img, name) => img ? `<img class="thumb" src="${esc(pic(img))}" alt="${esc(name)}" width="176" height="176" loading="lazy">` : "";
+const withImg = img => img ? " has-img" : "";
 function money(s){ return lang === "th" ? s.replace(/(\d+) ฿/g, "$1 บาท") : s; }
 
 function render(){
@@ -135,13 +138,13 @@ function render(){
 
   $("#goods").innerHTML = GOODS.map(g => `
     <li class="good">
-      <figure><img src="${esc(pic(g.img))}" alt="${esc(g.n[lang])}" width="900" height="900" loading="lazy"></figure>
-      <div class="good__row"><h3>${esc(g.n[lang])}</h3><span class="price">${g.p === null ? esc(t.daily) : esc(price(g.p)) + (g.per ? ` <small>${esc(t.perSlice)}</small>` : "")}</span></div>
+      <figure>${g.img ? `<img src="${esc(pic(g.img))}" alt="${esc(g.n[lang])}" width="900" height="900" loading="lazy">` : `<img class="good__logo" src="logo.png" alt="" loading="lazy">`}</figure>
+      <div class="good__row"><h3>${esc(g.n[lang])}</h3><span class="price">${g.p == null ? esc(t.daily) : esc(price(g.p)) + (g.per ? ` <small>${esc(t.perSlice)}</small>` : "")}</span></div>
       ${g.d ? `<p>${esc(g.d[lang])}</p>` : ""}
     </li>`).join("");
 
   $("#formulas").innerHTML = BREAKFAST.map(f => `
-    <li class="formula">
+    <li class="formula${withImg(f.img)}">${thumb(f.img, f.n)}
       <h3>${esc(f.n)}</h3>
       <span class="price">${esc(price(f.p))}</span>
       <p>${esc(f.i[lang].join(" · "))}</p>
@@ -149,7 +152,7 @@ function render(){
 
   const chili = it => it.hot ? `<span class="chili" title="${esc(t.spicy)}" aria-label="${esc(t.spicy)}">🌶</span>` : "";
   const rows = items => `<ul class="rows">${items.map(it => `
-        <li class="row"><b>${esc(it.n[lang])}${chili(it)}</b>
+        <li class="row${withImg(it.img)}">${thumb(it.img, it.n[lang])}<b>${esc(it.n[lang])}${chili(it)}</b>
           <span class="price">${esc(price(it.p))}</span>
           ${it.d ? `<p>${esc(it.d[lang])}</p>` : ""}</li>`).join("")}
       </ul>`;
@@ -181,10 +184,10 @@ function render(){
   reveal();
 
   const block = (title, html) => html ? `<div><h3>${esc(title)}</h3>${html}</div>` : "";
-  const lines = list => list.length ? `<ul class="rows">${list.map(s => `<li class="row"><b>${esc(s.n[lang])}</b><span class="price">${esc(price(s.p))}</span></li>`).join("")}</ul>` : "";
+  const lines = list => list.length ? `<ul class="rows">${list.map(s => `<li class="row${withImg(s.img)}">${thumb(s.img, s.n[lang])}<b>${esc(s.n[lang])}</b><span class="price">${esc(price(s.p))}</span></li>`).join("")}</ul>` : "";
   $("#drinks").innerHTML =
     block(t.g.coffee, COFFEE.length ? `<table class="coffee"><thead><tr><th></th><th>${esc(t.hot)}</th><th>${esc(t.cold)}</th></tr></thead>
-      <tbody>${COFFEE.map(c => `<tr><td>${esc(c.n[lang])}</td><td>${esc(price(c.hot))}</td><td class="${c.cold ? "" : "none"}">${c.cold ? esc(price(c.cold)) : "–"}</td></tr>`).join("")}</tbody></table>` : "") +
+      <tbody>${COFFEE.map(c => `<tr><td>${c.img ? `<span class="cell">${thumb(c.img, c.n[lang])}${esc(c.n[lang])}</span>` : esc(c.n[lang])}</td><td>${esc(price(c.hot))}</td><td class="${c.cold ? "" : "none"}">${c.cold ? esc(price(c.cold)) : "–"}</td></tr>`).join("")}</tbody></table>` : "") +
     block(t.g.soft, lines(SOFT)) +
     block(t.g.smoothie, lines(SMOOTHIES));
 
@@ -313,7 +316,7 @@ async function loadRemote(){
       const cat = c => live.filter(i => i.categoryId === c);
       const dish = i => ({img: i.imageUrl || "", p: i.price, per: !!i.perSlice, hot: !!i.spicy, n: tr(i, "name"), d: i.description || i.i18n?.en?.description ? tr(i, "description") : null});
       GOODS = cat("comptoir").map(dish);
-      BREAKFAST = cat("petit-dejeuner").map(i => { const d = tr(i, "description"); const L = s => String(s).split(/\s*[,\n]\s*/).filter(Boolean); return {n: i.name, p: i.price, i: {fr: L(d.fr), en: L(d.en), th: L(d.th)}}; });
+      BREAKFAST = cat("petit-dejeuner").map(i => { const d = tr(i, "description"); const L = s => String(s).split(/\s*[,\n]\s*/).filter(Boolean); return {n: i.name, img: i.imageUrl || "", p: i.price, i: {fr: L(d.fr), en: L(d.en), th: L(d.th)}}; });
       const toastPhoto = LUNCH.find(g => g.g === "toast")?.photo;
       LUNCH = [
         {g: "baguette", items: cat("baguette").map(dish)},
@@ -321,9 +324,9 @@ async function loadRemote(){
         {g: "toast", photo: PHOTOS.toast || toastPhoto, alt: "alt.toast", items: cat("tartines").map(dish)},
         {g: "salad", items: cat("salades").map(dish)}
       ].filter(g => g.items.length);
-      COFFEE = cat("cafes").map(i => ({n: tr(i, "name"), hot: i.price, cold: i.priceCold ?? null}));
-      SOFT = cat("boissons").map(i => ({p: i.price, n: tr(i, "name")}));
-      SMOOTHIES = cat("smoothies").map(i => ({p: i.price, n: tr(i, "name")}));
+      COFFEE = cat("cafes").map(i => ({img: i.imageUrl || "", n: tr(i, "name"), hot: i.price, cold: i.priceCold ?? null}));
+      SOFT = cat("boissons").map(i => ({img: i.imageUrl || "", p: i.price, n: tr(i, "name")}));
+      SMOOTHIES = cat("smoothies").map(i => ({img: i.imageUrl || "", p: i.price, n: tr(i, "name")}));
     } else {
       const t = LUNCH.find(g => g.g === "toast"); if (t && PHOTOS.toast) t.photo = PHOTOS.toast;
     }

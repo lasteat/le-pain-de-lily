@@ -53,6 +53,8 @@ input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
 .ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--tint);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--muted);cursor:pointer}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph span{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(29,43,110,.85);color:#fff;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:600}
+.rmph{display:block;margin:6px auto 0;padding:6px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.rmph[hidden]{display:none}
 .ph.wide{aspect-ratio:12/5;background:#3a2a1e;color:#fff}
 .ph.wide img{object-fit:contain}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
@@ -200,14 +202,14 @@ const profileRef = doc(db, "restaurants", RID, "public", "profile");
 /* Les rubriques de la carte, dans l'ordre du site */
 const CATS = [
   {id:"comptoir", label:"Le comptoir", photo:"square", per:true, help:"Viennoiseries, pains et gâteaux. Prix vide = « prix du jour »."},
-  {id:"petit-dejeuner", label:"Petit-déjeuner", noTr:true, list:true, help:"Le nom de la formule, puis ce qu'elle contient, séparé par des virgules."},
+  {id:"petit-dejeuner", label:"Petit-déjeuner", photo:"square", noTr:true, list:true, help:"Le nom de la formule, puis ce qu'elle contient, séparé par des virgules."},
   {id:"baguette", label:"Sandwichs baguette", photo:"wide", hot:true, desc:true},
   {id:"panini", label:"Paninis", photo:"wide", hot:true, desc:true},
-  {id:"tartines", label:"Tartines", hot:true, desc:true, help:"La photo de cette rubrique se change dans « Photos du site »."},
-  {id:"salades", label:"Salades", hot:true, desc:true},
-  {id:"cafes", label:"Cafés", cold:true, help:"Prix chaud, et prix glacé (vide = pas de version glacée)."},
-  {id:"boissons", label:"Boissons fraîches"},
-  {id:"smoothies", label:"Smoothies"}
+  {id:"tartines", label:"Tartines", photo:"square", hot:true, desc:true, help:"La grande photo de cette rubrique se change dans « Photos du site »."},
+  {id:"salades", label:"Salades", photo:"square", hot:true, desc:true},
+  {id:"cafes", label:"Cafés", photo:"square", cold:true, help:"Prix chaud, et prix glacé (vide = pas de version glacée)."},
+  {id:"boissons", label:"Boissons fraîches", photo:"square"},
+  {id:"smoothies", label:"Smoothies", photo:"square"}
 ];
 const SLOTS = [
   {k:"hero1", label:"Haut de page, photo 1"}, {k:"hero2", label:"Haut de page, photo 2"},
@@ -321,8 +323,14 @@ function itemCard(it, c, idx, list) {
     const ph = document.createElement("div");
     ph.className = "ph" + (c.photo === "wide" ? " wide" : ""); ph.tabIndex = 0; ph.setAttribute("role", "button");
     ph.setAttribute("aria-label", "Changer la photo");
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "rmph"; rm.textContent = "Retirer la photo";
+    rm.onclick = async () => {
+      if (!confirm("Retirer cette photo de l'article ?")) return;
+      try { await updateDoc(doc(itemsCol, it.id), {imageUrl: "", updatedAt: serverTimestamp()}); photoUrl = it.imageUrl = ""; paint(); st("Photo retirée ✓"); }
+      catch { st("La photo n'a pas pu être retirée.", true); }
+    };
     const paint = () => {
-      ph.textContent = photoUrl ? "" : "Ajouter une photo";
+      ph.textContent = photoUrl ? "" : "+ Ajouter une photo (facultatif)"; rm.hidden = !photoUrl;
       if (photoUrl) { const im = document.createElement("img"); im.alt = ""; im.src = photoUrl; const sp = document.createElement("span"); sp.textContent = "Changer la photo"; ph.append(im, sp); }
     };
     paint();
@@ -334,7 +342,7 @@ function itemCard(it, c, idx, list) {
       paint();
     };
     ph.onclick = choose; ph.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } };
-    card.append(ph);
+    const side = document.createElement("div"); side.append(ph, rm); card.append(side);
   }
   const body = document.createElement("div");
   const i18n = it.i18n || {};
