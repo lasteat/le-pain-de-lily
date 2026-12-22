@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Pain de Lily · Boulangerie française à Ao Nang</title>
 <meta name="claude:search" content="Site vitrine d'une boulangerie française à Ao Nang, Krabi, en français, anglais et thaï. Grandes photos des viennoiseries, des pains et de la devanture, carte complète avec les prix en bahts (petit-déjeuner, sandwichs baguette, paninis, tartines, salades, boissons), horaires et adresse. Style de l'enseigne : fond blanc, lettres attachées bleu marine et rouge, doubles filets, rayures de transat et carreaux de ciment.">
-<meta name="description" content="Boulangerie française à Ao Nang, Krabi : croissants, baguettes, pain au levain, petit-déjeuner, sandwichs, paninis et café. Du lundi au samedi, 8 h – 16 h.">
+<meta name="description" content="Boulangerie française à Ao Nang, Krabi : croissants, baguettes, pain au levain, petit-déjeuner, sandwichs, paninis et café.">
 <meta property="og:title" content="Le Pain de Lily · French bakery in Ao Nang">
-<meta property="og:description" content="Croissants, baguettes, sourdough, breakfast, sandwiches and coffee in Ao Nang, Krabi. Monday to Saturday, 8:00 – 16:00.">
+<meta property="og:description" content="Croissants, baguettes, sourdough, breakfast, sandwiches and coffee in Ao Nang, Krabi.">
 <meta property="og:image" content="photos/devanture.jpg">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="logo.png">
@@ -44,6 +44,7 @@
 </header>
 
 <main id="main">
+  <p class="notice" id="notice" role="status" hidden></p>
 
   <section class="hero" id="accueil">
     <div class="wrap hero__in">
@@ -60,8 +61,8 @@
         </div>
         <ul class="facts">
           <li><strong data-i18n="hero.f1a">Lun – sam</strong><span data-i18n="hero.f1b">8 h – 16 h</span></li>
-          <li><strong>4,8 <span class="star" aria-hidden="true">★</span></strong><span data-i18n="hero.f2b">56 avis Google</span></li>
-          <li><strong data-price="80">80 ฿</strong><span data-i18n="hero.f3b">le croissant</span></li>
+          <li><strong><span id="rating">4,8</span> <span class="star" aria-hidden="true">★</span></strong><span data-i18n="hero.f2b">56 avis Google</span></li>
+          <li id="star"><strong>80 ฿</strong><span>le croissant</span></li>
         </ul>
       </div>
       <div class="hero__photos">

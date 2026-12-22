@@ -76,8 +76,12 @@ const SMOOTHIES = [
 /* Horaires (Google) : lundi à samedi 8 h – 16 h, dimanche fermé. Heure de Krabi = UTC+7 */
 const OPEN = {from:8, to:16, days:[1,2,3,4,5,6]};
 
+/* Suppléments des formules (en bahts) et note Google, modifiables dans l'admin */
+const EXTRAS = {fries:60, drink:20, upgrade:20};
+const GOOGLE = {rating:4.8, reviews:56};
+
 /* Photos des grandes parties du site (chemin d'un fichier ou adresse d'une photo envoyée dans l'admin) */
 const PHOTOS = {hero1:"photos/viennoiseries.jpg", hero2:"photos/hero-pains.jpg", breakfast:"photos/petit-dejeuner.jpg", shop:"photos/devanture.jpg", toast:"photos/avocado-toast.jpg", lunch1:"photos/sw-poulet.jpg", lunch2:"photos/pa-chorizo.jpg"};
 const CONTACT = {phone:"+66 93 392 2568", whatsapp:"66933922568", email:"lepaindelily.krabi@gmail.com", instagram:"lepaindelily", facebook:"https://www.facebook.com/profile.php?id=61590038306572", address:"342 Moo 2, Ao Nang, Krabi"};
-return {GOODS, BREAKFAST, LUNCH, COFFEE, SOFT, SMOOTHIES, OPEN, PHOTOS, CONTACT};
+return {GOODS, BREAKFAST, LUNCH, COFFEE, SOFT, SMOOTHIES, OPEN, EXTRAS, GOOGLE, PHOTOS, CONTACT};
 })();

@@ -73,12 +73,24 @@ input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
 .form2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .save-bar{display:flex;align-items:center;gap:12px;margin-top:18px}
 .hidden-el{display:none!important}
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 18px;padding:14px 20px}
+.today b{flex:1 1 220px}
+.today.closed{background:#FFF6DD;border-color:#F4C95D}
+.item.dirty{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=date],input[type=time]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font:inherit}
+.closures{list-style:none;margin:0 0 14px;padding:0}
+.closures li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+#t-infos .card{margin-bottom:14px}
 .lang{font-size:11px;font-weight:700;background:var(--tint);border-radius:4px;padding:1px 5px;margin-left:4px;color:var(--ink)}
 @media (max-width:720px){
   .item{grid-template-columns:1fr}
-  .item .ph{max-width:240px}
+  .item .ph{max-width:130px;font-size:13px}
+  .item .ph.wide{max-width:240px}
+  .rmph{margin-left:0}
   .grid3,.form2{grid-template-columns:1fr}
-  .top b{font-size:20px}
+  .top{gap:6px;padding-left:12px;padding-right:12px}
+  .top b{font-size:17px}
   .top .muted{display:none}
   .top{padding:8px 12px;gap:8px}
   .top img{width:34px;height:34px}
@@ -121,6 +133,10 @@ input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
   <section id="v-app" class="hidden-el">
     <h1>Bonjour 👋</h1>
     <p class="muted" id="who" style="margin-top:0"></p>
+    <div class="card today" id="today">
+      <b id="today-txt" role="status"></b>
+      <button class="btn btn--small" id="today-btn" type="button"></button>
+    </div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="menu">La carte et les prix</button>
       <button role="tab" aria-selected="false" data-tab="photos">Photos du site</button>
@@ -145,7 +161,18 @@ input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
       <div class="slots" id="slots"></div>
     </div>
 
-    <div id="t-infos" class="hidden-el card">
+    <div id="t-infos" class="hidden-el">
+     <div class="card">
+      <h2>Congés et fermetures exceptionnelles</h2>
+      <p class="muted" style="margin-top:0">Un bandeau l'annonce sur le site 7 jours avant, puis disparaît tout seul à la réouverture.</p>
+      <ul class="closures" id="closures"></ul>
+      <div class="form2">
+        <div><label for="cl-from">Premier jour fermé</label><input id="cl-from" type="date"></div>
+        <div><label for="cl-to">Dernier jour fermé (compris)</label><input id="cl-to" type="date"></div>
+      </div>
+      <div class="save-bar"><button class="btn" id="add-closure" type="button">Ajouter cette fermeture</button><span class="state" id="closure-state" role="status"></span></div>
+     </div>
+     <div class="card" id="infos-form">
       <h2>Contacts</h2>
       <div class="form2">
         <div><label for="c-phone">Téléphone</label><input id="c-phone" type="text"></div>
@@ -155,15 +182,28 @@ input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
         <div><label for="c-facebook">Page Facebook (adresse)</label><input id="c-facebook" type="url"></div>
         <div><label for="c-address">Adresse</label><input id="c-address" type="text"></div>
       </div>
-      <h2 style="margin-top:24px">Horaires</h2>
+      <h2 style="margin-top:24px">Horaires habituels</h2>
       <div class="form2">
-        <div><label for="h-from">Ouverture (heure)</label><input id="h-from" type="number" min="0" max="23"></div>
-        <div><label for="h-to">Fermeture (heure)</label><input id="h-to" type="number" min="1" max="24"></div>
+        <div><label for="h-from">Ouverture</label><input id="h-from" type="time"></div>
+        <div><label for="h-to">Fermeture</label><input id="h-to" type="time"></div>
       </div>
       <p class="muted" style="margin:12px 0 4px">Jours d'ouverture</p>
       <div class="days" id="days"></div>
-      <p class="muted">Ces horaires pilotent le badge « Ouvert / Fermé » en haut du site. Le tableau des horaires affiché plus bas sur le site se change avec Tiphaine.</p>
-      <div class="save-bar"><button class="btn btn--red" id="save-infos">Enregistrer</button><span class="state" id="infos-state"></span></div>
+      <p class="muted">Ces horaires changent partout sur le site : badge « Ouvert / Fermé », haut de page, tableau et bas de page, dans les 3 langues.</p>
+      <h2 style="margin-top:24px">Suppléments (฿)</h2>
+      <div class="form2">
+        <div><label for="x-fries">Frites en formule</label><input id="x-fries" type="number" min="1" inputmode="numeric"></div>
+        <div><label for="x-drink">Boisson en formule</label><input id="x-drink" type="number" min="1" inputmode="numeric"></div>
+        <div><label for="x-upgrade">Thé, cappuccino ou latte au petit-déjeuner</label><input id="x-upgrade" type="number" min="1" inputmode="numeric"></div>
+      </div>
+      <h2 style="margin-top:24px">Avis Google</h2>
+      <p class="muted" style="margin-top:0">À recopier depuis la fiche Google de temps en temps.</p>
+      <div class="form2">
+        <div><label for="g-rating">Note sur 5</label><input id="g-rating" type="number" min="1" max="5" step="0.1" inputmode="decimal"></div>
+        <div><label for="g-reviews">Nombre d'avis</label><input id="g-reviews" type="number" min="1" inputmode="numeric"></div>
+      </div>
+      <div class="save-bar"><button class="btn btn--red" id="save-infos">Enregistrer</button><span class="state" id="infos-state" role="status"></span></div>
+     </div>
     </div>
   </section>
 </main>
@@ -221,6 +261,16 @@ const DAYS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"]
 
 let items = [], profile = {}, cat = CATS[0].id;
 
+/* Date du jour à Krabi (UTC+7), quel que soit le fuseau du téléphone */
+const krabiToday = (plus = 0) => new Date(Date.now() + 7 * 3600e3 + plus * 864e5).toISOString().slice(0, 10);
+
+/* Modifications pas encore enregistrées : alerte avant de quitter ou de recharger une liste */
+const dirty = new Set();
+const unsaved = () => { for (const el of dirty) if (!el.isConnected) dirty.delete(el); return dirty.size > 0; };
+const cardsUnsaved = except => unsaved() && [...dirty].some(el => el !== except && el.classList.contains("item"));
+const canLeave = except => !cardsUnsaved(except) || confirm("Des modifications ne sont pas enregistrées dans cette rubrique.\n\nContinuer et les perdre ?");
+addEventListener("beforeunload", e => { if (unsaved()) { e.preventDefault(); e.returnValue = ""; } });
+
 /* ---------- Connexion ---------- */
 const loginMsg = (t, ok) => { const m = $("#login-msg"); m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); };
 $("#f-login").addEventListener("submit", async e => {
@@ -234,7 +284,10 @@ $("#forgot").addEventListener("click", async () => {
   try { await sendPasswordResetEmail(auth, em); loginMsg("Un e-mail pour choisir un nouveau mot de passe vient d'être envoyé.", true); }
   catch { loginMsg("Impossible d'envoyer l'e-mail. Vérifiez l'adresse."); }
 });
-$("#logout").addEventListener("click", () => signOut(auth));
+$("#logout").addEventListener("click", () => {
+  if (unsaved() && !confirm("Des modifications ne sont pas enregistrées.\n\nSe déconnecter et les perdre ?")) return;
+  dirty.clear(); signOut(auth);
+});
 
 onAuthStateChanged(auth, async user => {
   show("#logout", !!user);
@@ -254,7 +307,7 @@ async function loadAll() {
   items = snap.docs.map(d => ({id: d.id, ...d.data()}));
   profile = prof.exists() ? prof.data() : {};
   show("#import-banner", items.length === 0);
-  renderCats(); renderItems(); renderSlots(); renderInfos();
+  renderCats(); renderItems(); renderSlots(); renderInfos(); renderClosures();
 }
 const sorted = c => items.filter(i => i.categoryId === c).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
@@ -289,7 +342,7 @@ function renderCats() {
     b.setAttribute("role", "tab"); b.setAttribute("aria-selected", c.id === cat);
     b.textContent = c.label + " ";
     const n = document.createElement("small"); n.textContent = `(${sorted(c.id).length})`; b.append(n);
-    b.onclick = () => { cat = c.id; renderCats(); renderItems(); };
+    b.onclick = () => { if (!canLeave()) return; cat = c.id; renderCats(); renderItems(); };
     box.append(b);
   });
   $("#cat-help").textContent = CATS.find(c => c.id === cat).help || "";
@@ -319,6 +372,7 @@ function itemCard(it, c, idx, list) {
   const s = document.createElement("div"); s.className = "state"; s.setAttribute("role", "status");
   const st = (t, err) => { s.textContent = t; s.classList.toggle("err", !!err); };
   let photoUrl = it.imageUrl || "";
+  card.addEventListener("input", () => { dirty.add(card); card.classList.add("dirty"); st("Pas encore enregistré", true); });
   if (c.photo) {
     const ph = document.createElement("div");
     ph.className = "ph" + (c.photo === "wide" ? " wide" : ""); ph.tabIndex = 0; ph.setAttribute("role", "button");
@@ -371,9 +425,21 @@ function itemCard(it, c, idx, list) {
   const vis = chk("Visible sur le site", it.active !== false);
   const act = document.createElement("div"); act.className = "actions";
   const mk = (txt, cls, fn, dis) => { const b = document.createElement("button"); b.className = "btn btn--small " + (cls || ""); b.textContent = txt; b.onclick = fn; b.disabled = !!dis; act.append(b); return b; };
+  /* « Épuisé » : enregistré avec la date du jour, l'article revient en vente tout seul le lendemain */
+  const outNow = () => it.soldOutOn === krabiToday();
+  const paintOut = () => { out.setAttribute("aria-pressed", outNow()); out.textContent = outNow() ? "Épuisé aujourd'hui ✓" : "Épuisé aujourd'hui"; };
+  const out = mk("", "", async () => {
+    const v = outNow() ? "" : krabiToday();
+    out.disabled = true;
+    try { await updateDoc(doc(itemsCol, it.id), {soldOutOn: v, updatedAt: serverTimestamp()}); it.soldOutOn = v; st(v ? "Marqué épuisé ✓ Il revient en vente demain." : "De nouveau en vente ✓"); }
+    catch { st("Pas enregistré : vérifiez la connexion internet.", true); }
+    out.disabled = false; paintOut();
+  });
+  paintOut();
   mk("↑", "", () => move(list, idx, -1), idx === 0).setAttribute("aria-label", "Monter");
   mk("↓", "", () => move(list, idx, 1), idx === list.length - 1).setAttribute("aria-label", "Descendre");
   mk("Supprimer", "btn--ghost", async () => {
+    if (!canLeave(card)) return;
     if (!confirm(`Supprimer « ${it.name} » de la carte ?\n\nPour seulement le cacher, décochez plutôt « Visible sur le site ».`)) return;
     try { await deleteDoc(doc(itemsCol, it.id)); items = items.filter(x => x.id !== it.id); renderCats(); renderItems(); }
     catch { st("Pas supprimé : vérifiez la connexion internet.", true); }
@@ -389,7 +455,7 @@ function itemCard(it, c, idx, list) {
     if (per) data.perSlice = per.checked;
     if (!data.name) return st("Le nom est obligatoire.", true);
     save.disabled = true;
-    try { await updateDoc(doc(itemsCol, it.id), data); Object.assign(it, data); card.classList.toggle("hidden", !data.active); st("Enregistré ✓ Visible sur le site tout de suite."); }
+    try { await updateDoc(doc(itemsCol, it.id), data); Object.assign(it, data); dirty.delete(card); card.classList.remove("dirty"); card.classList.toggle("hidden", !data.active); st("Enregistré ✓ Visible sur le site tout de suite."); }
     catch { st("Pas enregistré : vérifiez la connexion internet.", true); }
     save.disabled = false;
   });
@@ -399,7 +465,7 @@ function itemCard(it, c, idx, list) {
   return card;
 }
 async function move(list, idx, dir) {
-  const a = list[idx], b = list[idx + dir]; if (!b) return;
+  const a = list[idx], b = list[idx + dir]; if (!b || !canLeave()) return;
   list.forEach((x, i) => x.order = i);           // renumérote la rubrique, puis échange les deux
   [a.order, b.order] = [b.order, a.order];
   const batch = writeBatch(db);
@@ -407,6 +473,7 @@ async function move(list, idx, dir) {
   await batch.commit(); renderItems();
 }
 $("#add").addEventListener("click", async () => {
+  if (!canLeave()) return;
   const list = sorted(cat);
   const data = {categoryId: cat, name: "Nouvel article", description: "", price: null, active: false, order: list.length ? Math.max(...list.map(x => x.order ?? 0)) + 1 : 0, imageUrl: "", createdAt: serverTimestamp()};
   const r = await addDoc(itemsCol, data);
@@ -430,7 +497,7 @@ $("#import").addEventListener("click", async () => {
   L.COFFEE.forEach((c, i) => add("cafes", i, {name: c.n.fr, i18n: T(c.n), price: c.hot, priceCold: c.cold}));
   L.SOFT.forEach((s, i) => add("boissons", i, {name: s.n.fr, i18n: T(s.n), price: s.p}));
   L.SMOOTHIES.forEach((s, i) => add("smoothies", i, {name: s.n.fr, i18n: T(s.n), price: s.p}));
-  b.set(profileRef, {name: "Le Pain de Lily", photos: L.PHOTOS, contact: L.CONTACT, hours: L.OPEN, updatedAt: serverTimestamp()}, {merge: true});
+  b.set(profileRef, {name: "Le Pain de Lily", photos: L.PHOTOS, contact: L.CONTACT, hours: L.OPEN, extras: L.EXTRAS, google: L.GOOGLE, updatedAt: serverTimestamp()}, {merge: true});
   btn.disabled = true; $("#import-state").textContent = "Import…";
   try { await b.commit(); await loadAll(); }
   catch { const s = $("#import-state"); s.textContent = "L'import n'a pas marché : ce compte n'a peut-être pas le droit d'écrire."; s.classList.add("err"); btn.disabled = false; }
@@ -465,10 +532,16 @@ function renderSlots() {
 
 /* ---------- Infos et horaires ---------- */
 const CK = ["phone","whatsapp","email","instagram","facebook","address"];
+const toTime = h => String(Math.floor(h) % 24).padStart(2, "0") + ":" + String(Math.round((h % 1) * 60)).padStart(2, "0");
+const fromTime = v => { const [h, m] = v.split(":").map(Number); return h + (m || 0) / 60; };
+$("#infos-form").addEventListener("input", () => { dirty.add($("#infos-form")); const st = $("#infos-state"); st.textContent = "Pas encore enregistré"; st.classList.add("err"); });
 function renderInfos() {
   const c = {...window.LILY.CONTACT, ...(profile.contact || {})}, h = {...window.LILY.OPEN, ...(profile.hours || {})};
   CK.forEach(k => $("#c-" + k).value = c[k] || "");
-  $("#h-from").value = h.from; $("#h-to").value = h.to;
+  $("#h-from").value = toTime(h.from); $("#h-to").value = toTime(h.to);
+  const x = {...window.LILY.EXTRAS, ...(profile.extras || {})}, g = {...window.LILY.GOOGLE, ...(profile.google || {})};
+  for (const k in window.LILY.EXTRAS) $("#x-" + k).value = x[k];
+  $("#g-rating").value = g.rating; $("#g-reviews").value = g.reviews;
   const box = $("#days"); box.innerHTML = "";
   [1,2,3,4,5,6,0].forEach(d => {
     const l = document.createElement("label"); l.className = "chk";
@@ -481,9 +554,62 @@ $("#save-infos").addEventListener("click", async () => {
   const st = $("#infos-state"), contact = {};
   CK.forEach(k => contact[k] = $("#c-" + k).value.trim());
   contact.instagram = contact.instagram.replace(/^@/, "");
-  const hours = {from: Number($("#h-from").value) || 8, to: Number($("#h-to").value) || 16, days: [...document.querySelectorAll("#days input:checked")].map(i => Number(i.value))};
-  try { await setDoc(profileRef, {contact, hours, updatedAt: serverTimestamp()}, {merge: true}); profile.contact = contact; profile.hours = hours; st.textContent = "Enregistré ✓"; st.classList.remove("err"); }
-  catch { st.textContent = "Pas enregistré : vérifiez la connexion internet."; st.classList.add("err"); }
+  const err = t => { st.textContent = t; st.classList.add("err"); };
+  if (!$("#h-from").value || !$("#h-to").value) return err("Remplissez l'heure d'ouverture et de fermeture.");
+  const hours = {from: fromTime($("#h-from").value), to: fromTime($("#h-to").value) || 24, days: [...document.querySelectorAll("#days input:checked")].map(i => Number(i.value))};
+  if (hours.to <= hours.from) return err("L'heure de fermeture doit être après l'ouverture.");
+  if (!hours.days.length) return err("Cochez au moins un jour. Pour des congés, utilisez les fermetures plus haut.");
+  const extras = {}, google = {rating: Math.round(Number($("#g-rating").value) * 10) / 10, reviews: Math.round(Number($("#g-reviews").value))};
+  for (const k in window.LILY.EXTRAS) extras[k] = Math.round(Number($("#x-" + k).value));
+  if (Object.values(extras).some(v => !(v > 0))) return err("Les suppléments doivent être plus grands que 0.");
+  if (!(google.rating >= 1 && google.rating <= 5) || !(google.reviews > 0)) return err("Vérifiez la note Google (de 1 à 5) et le nombre d'avis.");
+  try {
+    await setDoc(profileRef, {contact, hours, extras, google, updatedAt: serverTimestamp()}, {merge: true});
+    Object.assign(profile, {contact, hours, extras, google}); dirty.delete($("#infos-form"));
+    st.textContent = "Enregistré ✓ Visible sur le site tout de suite."; st.classList.remove("err"); renderClosures();
+  } catch { err("Pas enregistré : vérifiez la connexion internet."); }
+});
+
+/* ---------- Fermetures exceptionnelles ---------- */
+const closures = () => (Array.isArray(profile.closures) ? profile.closures : []).filter(c => c && c.from && c.to && c.to >= krabiToday()).sort((a, b) => a.from < b.from ? -1 : 1);
+const frDate = d => new Date(d).toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long", timeZone: "UTC"});
+async function saveClosures(list) {
+  await setDoc(profileRef, {closures: list, updatedAt: serverTimestamp()}, {merge: true});
+  profile.closures = list; renderClosures();
+}
+function renderClosures() {
+  const t = krabiToday(), closed = closures().some(c => c.from <= t && t <= c.to);
+  const days = ({...window.LILY.OPEN, ...(profile.hours || {})}).days.map(Number), usual = !days.includes(new Date(t).getUTCDay());
+  $("#today").classList.toggle("closed", closed);
+  $("#today-txt").textContent = closed ? "Aujourd'hui : fermé exceptionnellement, annoncé sur le site" : usual ? "Aujourd'hui : jour de fermeture habituel" : "Aujourd'hui : ouvert normalement";
+  $("#today-btn").textContent = closed ? "Rouvrir aujourd'hui" : "Fermer aujourd'hui";
+  show("#today-btn", closed || !usual);
+  const ul = $("#closures"); ul.innerHTML = "";
+  closures().forEach(c => {
+    const li = document.createElement("li"), sp = document.createElement("span"), b = document.createElement("button");
+    sp.textContent = c.from === c.to ? frDate(c.from) : `du ${frDate(c.from)} au ${frDate(c.to)}`;
+    b.type = "button"; b.className = "btn btn--small btn--ghost"; b.textContent = "Retirer";
+    b.onclick = async () => { try { await saveClosures(closures().filter(x => x.from !== c.from || x.to !== c.to)); closureMsg("Fermeture retirée ✓"); } catch { closureMsg("Pas enregistré : vérifiez la connexion internet.", true); } };
+    li.append(sp, b); ul.append(li);
+  });
+}
+const closureMsg = (t, err) => { const st = $("#closure-state"); st.textContent = t; st.classList.toggle("err", !!err); };
+$("#today-btn").addEventListener("click", async () => {
+  const t = krabiToday(), closed = closures().some(c => c.from <= t && t <= c.to);
+  if (!closed && !confirm("Annoncer sur le site que la boulangerie est fermée aujourd'hui ?")) return;
+  /* Rouvrir : on enlève aujourd'hui, et on garde la suite des congés s'il y en a */
+  const list = closed ? closures().filter(c => !(c.from <= t && c.to === t)).map(c => c.from <= t ? {from: krabiToday(1), to: c.to} : c) : [...closures(), {from: t, to: t}];
+  $("#today-btn").disabled = true;
+  try { await saveClosures(list); } catch { $("#today-txt").textContent = "Pas enregistré : vérifiez la connexion internet."; }
+  $("#today-btn").disabled = false;
+});
+$("#add-closure").addEventListener("click", async () => {
+  const from = $("#cl-from").value, to = $("#cl-to").value || from;
+  if (!from) return closureMsg("Choisissez le premier jour fermé.", true);
+  if (to < from) return closureMsg("Le dernier jour doit être après le premier.", true);
+  if (to < krabiToday()) return closureMsg("Ces dates sont déjà passées.", true);
+  try { await saveClosures([...closures(), {from, to}]); $("#cl-from").value = $("#cl-to").value = ""; closureMsg("Fermeture ajoutée ✓"); }
+  catch { closureMsg("Pas enregistré : vérifiez la connexion internet.", true); }
 });
 
 /* ---------- Onglets ---------- */
