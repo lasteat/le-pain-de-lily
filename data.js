@@ -23,20 +23,24 @@ const BREAKFAST = [
   {n:"Lily", p:290, i:{fr:["Café","Croissant","Pain français","Confiture et beurre","Œufs brouillés","Jus de fruits"],en:["Coffee","Croissant","French bread","Jam & butter","Scrambled eggs","Juice"],th:["กาแฟ","ครัวซองต์","ขนมปังฝรั่งเศส","แยมและเนย","ไข่คน","น้ำผลไม้"]}}
 ];
 
-/* Sandwichs et paninis : menus Instagram de juin et juillet 2026 (img = photo d'illustration) */
+/* Sandwichs et paninis : menu papier « Lily Sandwiches » photographié par Tiphaine le 2026-12-22 (img = photo d'illustration) */
 const LUNCH = [
   {g:"baguette", items:[
-    {img:"sw-jambon-fromage", p:200, n:{fr:"Jambon, poulet, beurre et fromage",en:"Ham, chicken, butter & cheese",th:"แฮม ไก่ เนย และชีส"}},
-    {img:"sw-poulet", p:230, hot:true, n:{fr:"Poulet mariné",en:"Marinated chicken",th:"ไก่หมัก"}, d:{fr:"Légumes frais, mayonnaise ou sauce pimentée",en:"Fresh vegetables, mayo or spicy sauce",th:"ผักสด พร้อมซอสมายองเนสหรือซอสเผ็ด"}},
-    {img:"sw-rosette", p:220, n:{fr:"Rosette",en:"Rosette salami",th:"ซาลามี่โรเซ็ตต์"}, d:{fr:"Beurre, cornichons, légumes frais",en:"Butter, pickles & fresh vegetables",th:"เนย แตงกวาดอง และผักสด"}},
-    {img:"sw-vegetarien", p:220, n:{fr:"Végétarien",en:"Vegetarian",th:"มังสวิรัติ"}, d:{fr:"Salade verte, tomate, mozzarella",en:"Green salad, tomato & mozzarella",th:"ผักสลัด มะเขือเทศ และมอสซาเรลลาชีส"}},
-    {img:"sw-thon", p:220, n:{fr:"Thon mayonnaise",en:"Tuna mayo",th:"ทูน่ามายองเนส"}, d:{fr:"Salade verte, tomate, concombre",en:"Green salad, tomato & cucumber",th:"ผักสลัด มะเขือเทศ และแตงกวา"}}
+    {img:"", p:180, n:{fr:"Jambon de poulet (halal), beurre",en:"Chicken ham (halal), butter",th:"แฮมไก่ (ฮาลาล) และเนย"}},
+    {img:"", p:200, n:{fr:"Jambon de porc, beurre",en:"Pork ham, butter",th:"แฮมหมูและเนย"}},
+    {img:"sw-jambon-fromage", p:220, n:{fr:"Jambon de poulet (halal), fromage",en:"Chicken ham (halal), cheese",th:"แฮมไก่ (ฮาลาล) และชีส"}, d:{fr:"Beurre, salade verte, tomate",en:"Butter, green salad, tomatoes",th:"เนย ผักสลัด มะเขือเทศ"}},
+    {img:"sw-jambon-fromage", p:240, n:{fr:"Jambon de porc, fromage",en:"Pork ham, cheese",th:"แฮมหมูและชีส"}, d:{fr:"Beurre, salade verte, tomate",en:"Butter, green salad, tomatoes",th:"เนย ผักสลัด มะเขือเทศ"}},
+    {img:"sw-poulet", p:230, hot:true, n:{fr:"Poulet mariné",en:"Marinated chicken",th:"ไก่หมัก"}, d:{fr:"Salade verte, tomate, mayonnaise et sauce pimentée",en:"Green salad, tomatoes, mayonnaise & spicy sauce",th:"ผักสลัด มะเขือเทศ มายองเนส และซอสเผ็ด"}},
+    {img:"sw-rosette", p:240, n:{fr:"Rosette",en:"Rosette salami",th:"ซาลามี่โรเซ็ตต์"}, d:{fr:"Beurre, salade verte, cornichons",en:"Butter, green salad, gherkins (pickles)",th:"เนย ผักสลัด แตงกวาดอง"}},
+    {img:"sw-vegetarien", p:230, n:{fr:"Végétarien",en:"Vegetarian",th:"มังสวิรัติ"}, d:{fr:"Mozzarella, salade verte, tomate, huile d'olive",en:"Mozzarella, green salad, tomatoes, olive oil",th:"มอสซาเรลลาชีส ผักสลัด มะเขือเทศ น้ำมันมะกอก"}},
+    {img:"sw-thon", p:230, n:{fr:"Thon mayonnaise",en:"Tuna mayonnaise",th:"ทูน่ามายองเนส"}, d:{fr:"Salade verte, tomate, concombre",en:"Green salad, tomatoes, cucumber",th:"ผักสลัด มะเขือเทศ และแตงกวา"}}
   ]},
   {g:"panini", items:[
-    {img:"pa-classique", p:200, n:{fr:"Classique jambon-fromage",en:"Classic ham & cheese",th:"คลาสสิกแฮมชีส"}, d:{fr:"Jambon, fromage",en:"Ham, cheese",th:"แฮม ชีส"}},
-    {img:"pa-secret", p:230, n:{fr:"Secret chicken",en:"Secret chicken",th:"ซีเคร็ตชิกเก้น"}, d:{fr:"Blanc de poulet mariné, tomate, oignon, moutarde, fromage",en:"Marinated chicken breast, tomato, onion, mustard, cheese",th:"อกไก่หมัก มะเขือเทศ หอมหัวใหญ่ มัสตาร์ด ชีส"}},
-    {img:"pa-chorizo", p:240, hot:true, n:{fr:"Chorizo fire",en:"Chorizo fire",th:"โชริโซไฟร์"}, d:{fr:"Chorizo, sauce pimentée, tomate, mozzarella",en:"Chorizo, spicy sauce, tomato, mozzarella",th:"โชริโซ ซอสเผ็ด มะเขือเทศ มอสซาเรลลาชีส"}},
-    {img:"pa-cheese", p:260, n:{fr:"Cheese lover",en:"Cheese lover",th:"ชีสเลิฟเวอร์"}, d:{fr:"Brie, bleu, mozzarella",en:"Brie, blue cheese, mozzarella",th:"บรีชีส บลูชีส มอสซาเรลลาชีส"}}
+    {img:"pa-classique", p:220, n:{fr:"Classique jambon de poulet",en:"Classic chicken ham",th:"คลาสสิกแฮมไก่"}, d:{fr:"Jambon de poulet, fromage",en:"Chicken ham, cheese",th:"แฮมไก่ ชีส"}},
+    {img:"pa-classique", p:240, n:{fr:"Classique jambon de porc",en:"Classic pork ham",th:"คลาสสิกแฮมหมู"}, d:{fr:"Jambon de porc, fromage",en:"Pork ham, cheese",th:"แฮมหมู ชีส"}},
+    {img:"pa-secret", p:230, n:{fr:"Secret chicken",en:"Secret chicken",th:"ซีเคร็ตชิกเก้น"}, d:{fr:"Poulet mariné, moutarde, oignon, tomate, fromage fondu",en:"Marinated chicken, mustard, onions, tomatoes, melted cheese",th:"ไก่หมัก มัสตาร์ด หอมหัวใหญ่ มะเขือเทศ ชีสละลาย"}},
+    {img:"pa-chorizo", p:250, hot:true, n:{fr:"Chorizo fire",en:"Chorizo fire",th:"โชริโซไฟร์"}, d:{fr:"Chorizo, sauce pimentée, fromage fondu",en:"Chorizo, spicy sauce, melted cheese",th:"โชริโซ ซอสเผ็ด ชีสละลาย"}},
+    {img:"pa-cheese", p:260, n:{fr:"Cheese lover",en:"Cheese lover",th:"ชีสเลิฟเวอร์"}, d:{fr:"Fromage fondu, brie, bleu, mozzarella",en:"Melted cheese, brie, blue cheese, mozzarella",th:"ชีสละลาย บรีชีส บลูชีส มอสซาเรลลาชีส"}}
   ]},
   {g:"toast", photo:"photos/avocado-toast.jpg", alt:"alt.toast", items:[
     {p:220, n:{fr:"Veggie toast",en:"Veggie toast",th:"เวจจี้โทสต์"}, d:{fr:"Légumes frais, basilic, huile d'olive",en:"Fresh vegetables, basil & olive oil",th:"ผักสด โหระพา น้ำมันมะกอก"}},

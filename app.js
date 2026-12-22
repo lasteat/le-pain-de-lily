@@ -3,7 +3,7 @@
 {
 const T = {
   fr: {
-    "lh.kicker":"Le midi chez Lily","lh.title":"Garnis à la commande, servis tout de suite","lh.c1":"Baguette dès 200 ฿","lh.c2":"Panini dès 200 ฿","lh.c3":"Boisson +20 ฿",
+    "lh.kicker":"Le midi chez Lily","lh.title":"Garnis à la commande, servis tout de suite","lh.c1":"Baguette dès {baguette} ฿","lh.c2":"Panini dès {panini} ฿","lh.c3":"Boisson +20 ฿",
     badge:"Boulangerie française · Ao Nang · Krabi · ", marquee:["Croissant","Baguette","Pain au levain","Pain au chocolat","Café","Petit-déjeuner","Sandwichs"], prev:"Précédent", next:"Suivant",
     "icon.baguette":"Baguette","icon.sourdough":"Pain au levain","icon.croissant":"Croissant","icon.cakes":"Gâteaux","icon.coffee":"Café",
     "foot.tag":"Boulangerie française",
@@ -36,7 +36,7 @@ const T = {
     hot:"Chaud", cold:"Glacé", spicy:"pimenté"
   },
   en: {
-    "lh.kicker":"Lunch at Lily’s","lh.title":"Filled to order, served straight away","lh.c1":"Baguette from 200 ฿","lh.c2":"Panini from 200 ฿","lh.c3":"Drink +20 ฿",
+    "lh.kicker":"Lunch at Lily’s","lh.title":"Filled to order, served straight away","lh.c1":"Baguette from {baguette} ฿","lh.c2":"Panini from {panini} ฿","lh.c3":"Drink +20 ฿",
     badge:"French bakery · Ao Nang · Krabi · ", marquee:["Croissant","Baguette","Sourdough","Pain au chocolat","Coffee","Breakfast","Sandwiches"], prev:"Previous", next:"Next",
     "icon.baguette":"Baguette","icon.sourdough":"Sourdough","icon.croissant":"Croissant","icon.cakes":"Cakes","icon.coffee":"Coffee",
     "foot.tag":"French bakery",
@@ -69,7 +69,7 @@ const T = {
     hot:"Hot", cold:"Iced", spicy:"spicy"
   },
   th: {
-    "lh.kicker":"มื้อกลางวันที่ร้านลิลี่","lh.title":"ทำสดตามสั่ง เสิร์ฟทันที","lh.c1":"บาแก็ต เริ่ม 200 ฿","lh.c2":"พานินี เริ่ม 200 ฿","lh.c3":"เครื่องดื่ม +20 ฿",
+    "lh.kicker":"มื้อกลางวันที่ร้านลิลี่","lh.title":"ทำสดตามสั่ง เสิร์ฟทันที","lh.c1":"บาแก็ต เริ่ม {baguette} ฿","lh.c2":"พานินี เริ่ม {panini} ฿","lh.c3":"เครื่องดื่ม +20 ฿",
     badge:"เบเกอรี่ฝรั่งเศส · อ่าวนาง · กระบี่ · ", marquee:["ครัวซองต์","บาแก็ต","ซาวร์โดว์","เพน โอ ช็อกโกแลต","กาแฟ","อาหารเช้า","แซนด์วิช"], prev:"ก่อนหน้า", next:"ถัดไป",
     "icon.baguette":"บาแก็ต","icon.sourdough":"ซาวร์โดว์","icon.croissant":"ครัวซองต์","icon.cakes":"เค้ก","icon.coffee":"กาแฟ",
     "foot.tag":"เบเกอรี่ฝรั่งเศส",
@@ -103,6 +103,11 @@ const T = {
   }
 };
 
+/* « dès {baguette} ฿ » : le prix le plus bas de la rubrique, calculé depuis la carte */
+const fromPrice = v => v.replace(/\{(\w+)\}/g, (_, g) => {
+  const ps = (LUNCH.find(x => x.g === g)?.items || []).map(i => i.p).filter(p => p > 0);
+  return ps.length ? Math.min(...ps) : "–";
+});
 let {GOODS, BREAKFAST, LUNCH, COFFEE, SOFT, SMOOTHIES, OPEN, PHOTOS, CONTACT} = window.LILY;
 
 
@@ -118,7 +123,7 @@ function money(s){ return lang === "th" ? s.replace(/(\d+) ฿/g, "$1 บาท"
 function render(){
   const t = T[lang];
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v) el.textContent = money(v); });
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v) el.textContent = money(fromPrice(v)); });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t[el.dataset.i18nAlt] || ""; });
   document.querySelectorAll("[data-price]").forEach(el => { el.textContent = price(el.dataset.price); });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
@@ -152,7 +157,7 @@ function render(){
       <div class="rail-wrap">
         <ul class="rail" id="rail-${g}" tabindex="0" aria-label="${esc(t.g[g])}">${items.map((it, i) => `
           <li class="dish">
-            <figure><span class="dish__n">${i + 1}</span><img src="${esc(pic(it.img))}" alt="${esc(it.n[lang])}" width="912" height="380" loading="lazy" draggable="false"></figure>
+            <figure><span class="dish__n">${i + 1}</span>${it.img ? `<img src="${esc(pic(it.img))}" alt="${esc(it.n[lang])}" width="912" height="380" loading="lazy" draggable="false">` : `<img class="dish__logo" src="logo.png" alt="" loading="lazy" draggable="false">`}</figure>
             <div class="dish__row"><b>${esc(it.n[lang])}${chili(it)}</b><span class="price">${esc(price(it.p))}</span></div>
             ${it.d ? `<p>${esc(it.d[lang])}</p>` : ""}
           </li>`).join("")}
