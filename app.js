@@ -109,7 +109,36 @@ const T = {
   }
 };
 
-let {GOODS, BREAKFAST, LUNCH, COFFEE, SOFT, SMOOTHIES, OPEN, EXTRAS, GOOGLE, PHOTOS, CONTACT} = window.LILY;
+/* Textes de la commande par WhatsApp */
+const TO = {
+  fr: {"o.how1":"Commandez par WhatsApp","o.how2":"Ajoutez vos articles avec +, choisissez l'heure, puis venez les chercher.",
+    "o.title":"Ma commande","o.close":"Fermer","o.empty":"Votre commande est vide. Ajoutez des articles avec le bouton +.","o.total":"Total",
+    "o.pickup":"Retrait à la boulangerie","o.day":"Jour","o.hour":"Heure","o.name":"Votre prénom","o.note":"Un mot pour la boulangerie (facultatif)","o.notePh":"Boisson ou soda choisi, allergie, sans oignon…",
+    "o.send":"Envoyer sur WhatsApp","o.help":"Votre message s'ouvre tout prêt dans WhatsApp. Aucun paiement en ligne. La commande est confirmée quand la boulangerie vous répond.",
+    "o.copy":"Copier le message","o.clear":"Vider la commande",
+    oAdd:"Ajouter : {n}", oLess:"Retirer un : {n}", oMore:"Ajouter un : {n}", oIn:"{q} dans la commande", oSet:"En formule", oFries:"Frites", oDrink:"Boisson (à préciser)", oUp:"Thé, cappuccino ou latte au lieu du café (à préciser)", 
+    oNoSlot:"Aucun retrait possible dans les 7 prochains jours.", oErrName:"Écrivez votre prénom pour le retrait.", oErrTime:"Cette heure n'est plus possible. Choisissez-en une autre.", oErrEmpty:"Aucun article disponible dans votre commande.", oCopied:"Message copié ✓", oNoCopy:"La copie n'a pas marché.", oClear:"Vider la commande ?",
+    oHello:"Bonjour Le Pain de Lily ! Je voudrais commander :", oWhen:"Retrait : {d} à {h}", oName:"Prénom : {n}", oNote:"Mot : {n}"},
+  en: {"o.how1":"Order on WhatsApp","o.how2":"Add items with +, choose a time, then come and pick them up.",
+    "o.title":"My order","o.close":"Close","o.empty":"Your order is empty. Add items with the + button.","o.total":"Total",
+    "o.pickup":"Pick up at the bakery","o.day":"Day","o.hour":"Time","o.name":"Your first name","o.note":"A note for the bakery (optional)","o.notePh":"Choice of drink or soda, allergy, no onion…",
+    "o.send":"Send on WhatsApp","o.help":"Your message opens in WhatsApp, ready to send. No online payment. Your order is confirmed once the bakery replies.",
+    "o.copy":"Copy the message","o.clear":"Empty the order",
+    oAdd:"Add: {n}", oLess:"Remove one: {n}", oMore:"Add one: {n}", oIn:"{q} in your order", oSet:"Combo extras", oFries:"Fries", oDrink:"Drink (tell us which)", oUp:"Tea, cappuccino or latte instead of coffee (tell us which)", 
+    oNoSlot:"No pick-up available in the next 7 days.", oErrName:"Please enter your first name for pick-up.", oErrTime:"That time is no longer available. Please choose another.", oErrEmpty:"None of the items in your order are available.", oCopied:"Message copied ✓", oNoCopy:"Copying did not work.", oClear:"Empty the order?",
+    oHello:"Hello Le Pain de Lily! I would like to order:", oWhen:"Pick-up: {d} at {h}", oName:"Name: {n}", oNote:"Note: {n}"},
+  th: {"o.how1":"สั่งผ่าน WhatsApp","o.how2":"กด + เพื่อเพิ่มสินค้า เลือกเวลา แล้วมารับที่ร้าน",
+    "o.title":"รายการสั่งซื้อ","o.close":"ปิด","o.empty":"ยังไม่มีสินค้า กดปุ่ม + เพื่อเพิ่มสินค้า","o.total":"รวม",
+    "o.pickup":"รับที่ร้าน","o.day":"วัน","o.hour":"เวลา","o.name":"ชื่อของคุณ","o.note":"ข้อความถึงร้าน (ไม่บังคับ)","o.notePh":"เครื่องดื่มที่เลือก อาหารที่แพ้ ไม่ใส่หัวหอม…",
+    "o.send":"ส่งทาง WhatsApp","o.help":"ข้อความจะเปิดใน WhatsApp พร้อมส่ง ไม่มีการชำระเงินออนไลน์ คำสั่งซื้อจะยืนยันเมื่อร้านตอบกลับ",
+    "o.copy":"คัดลอกข้อความ","o.clear":"ล้างรายการ",
+    oAdd:"เพิ่ม: {n}", oLess:"ลดหนึ่ง: {n}", oMore:"เพิ่มหนึ่ง: {n}", oIn:"{q} ในรายการ", oSet:"สั่งเป็นชุด", oFries:"เฟรนช์ฟรายส์", oDrink:"เครื่องดื่ม (โปรดระบุ)", oUp:"เปลี่ยนกาแฟเป็นชา คาปูชิโน่ หรือลาเต้ (โปรดระบุ)", 
+    oNoSlot:"ไม่มีเวลารับสินค้าใน 7 วันข้างหน้า", oErrName:"กรุณาใส่ชื่อสำหรับรับสินค้า", oErrTime:"เวลานี้ไม่ว่างแล้ว กรุณาเลือกเวลาอื่น", oErrEmpty:"ไม่มีสินค้าที่สั่งได้ในรายการ", oCopied:"คัดลอกแล้ว ✓", oNoCopy:"คัดลอกไม่สำเร็จ", oClear:"ล้างรายการทั้งหมด?",
+    oHello:"สวัสดีค่ะ/ครับ Le Pain de Lily ต้องการสั่ง:", oWhen:"รับสินค้า: {d} เวลา {h} น.", oName:"ชื่อ: {n}", oNote:"ข้อความ: {n}"}
+};
+for (const l in TO) Object.assign(T[l], TO[l]);
+
+let {GOODS, BREAKFAST, LUNCH, COFFEE, SOFT, SMOOTHIES, OPEN, EXTRAS, GOOGLE, ORDERS, PHOTOS, CONTACT} = window.LILY;
 let CLOSURES = []; // fermetures exceptionnelles : [{from:"2026-12-24", to:"2026-12-26"}], jours compris
 
 /* Heure écrite dans la langue : 8.5 -> « 8 h 30 », « 8:30 », « 08:30 » */
@@ -166,6 +195,8 @@ function render(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v) el.textContent = money(fill(v)); });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t[el.dataset.i18nAlt] || ""; });
+  document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nLabel]));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t[el.dataset.i18nPh]; });
   /* En haut de page : le prix du croissant de la carte (sinon le premier article qui a un prix) */
   const star = GOODS.find(g => /^croissant$/i.test(g.n.fr.trim()) && g.p) || GOODS.find(g => g.p);
   $("#star").hidden = !star;
@@ -181,21 +212,21 @@ function render(){
   $("#goods").innerHTML = GOODS.map(g => `
     <li class="good${outCls(g)}">
       <figure>${g.img ? `<img src="${esc(pic(g.img))}" alt="${esc(g.n[lang])}" width="900" height="900" loading="lazy">` : `<img class="good__logo" src="logo.png" alt="" loading="lazy">`}</figure>
-      <div class="good__row"><h3>${esc(g.n[lang])}${outTag(g)}</h3><span class="price">${g.p == null ? esc(t.daily) : esc(price(g.p)) + (g.per ? ` <small>${esc(t.perSlice)}</small>` : "")}</span></div>
+      <div class="good__row"><h3>${esc(g.n[lang])}${outTag(g)}</h3><span class="price">${g.p == null ? esc(t.daily) : esc(price(g.p)) + (g.per ? ` <small>${esc(t.perSlice)}</small>` : "")}${addBtn(keyOf("comptoir", g), g)}</span></div>
       ${g.d ? `<p>${esc(g.d[lang])}</p>` : ""}
     </li>`).join("");
 
   $("#formulas").innerHTML = BREAKFAST.map(f => `
     <li class="formula${withImg(f.img)}${outCls(f)}">${thumb(f.img, f.n)}
       <h3>${esc(f.n)}${outTag(f)}</h3>
-      <span class="price">${esc(price(f.p))}</span>
+      <span class="price">${esc(price(f.p))}${addBtn(keyOf("breakfast", f), f)}</span>
       <p>${esc(f.i[lang].join(" · "))}</p>
     </li>`).join("");
 
   const chili = it => it.hot ? `<span class="chili" title="${esc(t.spicy)}" aria-label="${esc(t.spicy)}">🌶</span>` : "";
-  const rows = items => `<ul class="rows">${items.map(it => `
+  const rows = (items, g) => `<ul class="rows">${items.map(it => `
         <li class="row${withImg(it.img)}${outCls(it)}">${thumb(it.img, it.n[lang])}<b>${esc(it.n[lang])}${chili(it)}${outTag(it)}</b>
-          <span class="price">${esc(price(it.p))}</span>
+          <span class="price">${esc(price(it.p))}${addBtn(keyOf(g, it), it)}</span>
           ${it.d ? `<p>${esc(it.d[lang])}</p>` : ""}</li>`).join("")}
       </ul>`;
   const cards = (items, g) => `
@@ -203,7 +234,7 @@ function render(){
         <ul class="rail" id="rail-${g}" tabindex="0" aria-label="${esc(t.g[g])}">${items.map((it, i) => `
           <li class="dish${outCls(it)}">
             <figure><span class="dish__n">${i + 1}</span>${it.img ? `<img src="${esc(pic(it.img))}" alt="${esc(it.n[lang])}" width="912" height="380" loading="lazy" draggable="false">` : `<img class="dish__logo" src="logo.png" alt="" loading="lazy" draggable="false">`}</figure>
-            <div class="dish__row"><b>${esc(it.n[lang])}${chili(it)}${outTag(it)}</b><span class="price">${esc(price(it.p))}</span></div>
+            <div class="dish__row"><b>${esc(it.n[lang])}${chili(it)}${outTag(it)}</b><span class="price">${esc(price(it.p))}${addBtn(keyOf(g, it), it)}</span></div>
             ${it.d ? `<p>${esc(it.d[lang])}</p>` : ""}
           </li>`).join("")}
         </ul>
@@ -217,8 +248,8 @@ function render(){
     const head = `<div class="group__head"><h3>${esc(t.g[grp.g])}</h3>${t.gNote[grp.g] ? `<p>${esc(t.gNote[grp.g])}</p>` : ""}</div>`;
     if (grp.photo) return `<div class="group split">
       <figure><img src="${esc(pic(grp.photo))}" alt="${esc(t[grp.alt])}" width="760" height="760" loading="lazy"></figure>
-      <div>${head}${rows(grp.items)}</div></div>`;
-    return `<div class="group">${head}${grp.items.some(i => i.img) ? cards(grp.items, grp.g) : rows(grp.items)}</div>`;
+      <div>${head}${rows(grp.items, grp.g)}</div></div>`;
+    return `<div class="group">${head}${grp.items.some(i => i.img) ? cards(grp.items, grp.g) : rows(grp.items, grp.g)}</div>`;
   }).join("");
 
   document.querySelectorAll(".marquee__txt").forEach(el => { el.textContent = t.marquee.map(w => w + "  ✦  ").join(""); });
@@ -226,12 +257,12 @@ function render(){
   reveal();
 
   const block = (title, html) => html ? `<div><h3>${esc(title)}</h3>${html}</div>` : "";
-  const lines = list => list.length ? `<ul class="rows">${list.map(s => `<li class="row${withImg(s.img)}${outCls(s)}">${thumb(s.img, s.n[lang])}<b>${esc(s.n[lang])}${outTag(s)}</b><span class="price">${esc(price(s.p))}</span></li>`).join("")}</ul>` : "";
+  const lines = (list, g) => list.length ? `<ul class="rows">${list.map(s => `<li class="row${withImg(s.img)}${outCls(s)}">${thumb(s.img, s.n[lang])}<b>${esc(s.n[lang])}${outTag(s)}</b><span class="price">${esc(price(s.p))}${addBtn(keyOf(g, s), s)}</span></li>`).join("")}</ul>` : "";
   $("#drinks").innerHTML =
     block(t.g.coffee, COFFEE.length ? `<table class="coffee"><thead><tr><th></th><th>${esc(t.hot)}</th><th>${esc(t.cold)}</th></tr></thead>
-      <tbody>${COFFEE.map(c => `<tr class="${outCls(c)}"><td>${c.img ? `<span class="cell">${thumb(c.img, c.n[lang])}<span>${esc(c.n[lang])}${outTag(c)}</span></span>` : esc(c.n[lang]) + outTag(c)}</td><td>${esc(price(c.hot))}</td><td class="${c.cold ? "" : "none"}">${c.cold ? esc(price(c.cold)) : "–"}</td></tr>`).join("")}</tbody></table>` : "") +
-    block(t.g.soft, lines(SOFT)) +
-    block(t.g.smoothie, lines(SMOOTHIES));
+      <tbody>${COFFEE.map(c => `<tr class="${outCls(c)}"><td>${c.img ? `<span class="cell">${thumb(c.img, c.n[lang])}<span>${esc(c.n[lang])}${outTag(c)}</span></span>` : esc(c.n[lang]) + outTag(c)}</td><td><span class="price">${esc(price(c.hot))}${c.hot ? addBtn(keyOf("coffee", c) + ":hot", c) : ""}</span></td><td class="${c.cold ? "" : "none"}">${c.cold ? `<span class="price">${esc(price(c.cold))}${addBtn(keyOf("coffee", c) + ":cold", c)}</span>` : "–"}</td></tr>`).join("")}</tbody></table>` : "") +
+    block(t.g.soft, lines(SOFT, "soft")) +
+    block(t.g.smoothie, lines(SMOOTHIES, "smoothie"));
 
   const now = krabiNow();
   $("#hours").innerHTML = [1,2,3,4,5,6,0].map(d => {
@@ -240,6 +271,7 @@ function render(){
   }).join("");
 
   status(now);
+  renderCart();
 }
 
 /* Carrousels : glisser à la souris, flèches, barre de progression */
@@ -258,7 +290,7 @@ function setupRails(){
     w.querySelectorAll(".rail-btn").forEach(b => b.onclick = () => rail.scrollBy({left: step() * b.dataset.dir, behavior: "smooth"}));
     rail.onscroll = upd;
     let down = null;
-    rail.onpointerdown = e => { if (e.pointerType !== "mouse") return; down = {x: e.clientX, s: rail.scrollLeft, moved: false}; rail.classList.add("is-drag"); };
+    rail.onpointerdown = e => { if (e.pointerType !== "mouse" || e.target.closest("button")) return; down = {x: e.clientX, s: rail.scrollLeft, moved: false}; rail.classList.add("is-drag"); };
     rail.onpointermove = e => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 4) down.moved = true; rail.scrollLeft = down.s - dx; };
     const end = () => { if (!down) return; down = null; rail.classList.remove("is-drag"); };
     rail.onpointerup = end; rail.onpointerleave = end;
@@ -354,6 +386,7 @@ async function loadRemote(){
       if (p.hours && Array.isArray(p.hours.days)) OPEN = {from: +p.hours.from || 8, to: +p.hours.to || 16, days: p.hours.days.map(Number)};
       for (const k in EXTRAS) if (p.extras?.[k] > 0) EXTRAS = {...EXTRAS, [k]: +p.extras[k]};
       if (p.google) GOOGLE = {rating: +p.google.rating || GOOGLE.rating, reviews: +p.google.reviews || GOOGLE.reviews};
+      if (p.orders) ORDERS = {on: p.orders.on !== false, lead: p.orders.lead >= 0 ? +p.orders.lead : ORDERS.lead};
       CLOSURES = (Array.isArray(p.closures) ? p.closures : []).filter(c => c && c.from && c.to);
     }
     const live = items.filter(i => i.active !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -443,6 +476,165 @@ document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
 /* Barre d'actions du téléphone : visible une fois les boutons du haut dépassés */
 const bar = $(".bar"), heroActions = $(".hero .actions");
 new IntersectionObserver(([e]) => bar.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(heroActions);
+
+/* ---- Commande par WhatsApp ----
+   Le panier reste dans le téléphone du client (24 h) ; rien n'est envoyé à la base.
+   Clé d'un article : rubrique + nom français, identique dans la carte de secours et dans la base. */
+const MAXQ = 30, SETS = ["baguette", "panini", "toast"];
+const cart = new Map(), opts = {fries: 0, drink: 0, upgrade: 0};
+try {
+  const s = JSON.parse(localStorage.getItem("lily-cart"));
+  if (s && Date.now() - s.at < 864e5) { s.items.forEach(([k, q]) => { if (q > 0) cart.set(String(k), Math.min(MAXQ, Math.floor(q))); }); for (const k in opts) opts[k] = Math.max(0, Math.floor(s.opts?.[k]) || 0); }
+} catch (e) {}
+const saveCart = () => { try { localStorage.setItem("lily-cart", JSON.stringify({at: Date.now(), items: [...cart], opts})); } catch (e) {} };
+const keyOf = (c, it) => `${c}:${typeof it.n === "string" ? it.n : it.n.fr}`;
+
+/* Bouton + à côté d'un prix (rien si l'article est épuisé ou si les commandes sont coupées) */
+const addBtn = (key, it) => ORDERS.on && !isOut(it) ? `<button type="button" class="add" data-add="${esc(key)}"></button>` : "";
+
+/* Tout ce qui se commande, dans l'ordre du site */
+function catalog(){
+  const m = new Map(), same = s => ({fr: s, en: s, th: s});
+  const put = (c, label, it, p = it.p) => m.set(keyOf(c, it), {c, label, p: p > 0 ? p : null, out: isOut(it), n: typeof it.n === "string" ? same(it.n) : it.n});
+  GOODS.forEach(i => put("comptoir", l => T[l]["nav.counter"], i));
+  BREAKFAST.forEach(i => put("breakfast", l => T[l]["nav.breakfast"], i));
+  LUNCH.forEach(g => g.items.forEach(i => put(g.g, l => T[l].g[g.g], i)));
+  COFFEE.forEach(i => ["hot", "cold"].forEach(k => { if (i[k]) m.set(`${keyOf("coffee", i)}:${k}`, {c: "coffee", label: l => T[l].g.coffee, p: i[k], out: isOut(i), n: Object.fromEntries(["fr","en","th"].map(l => [l, `${i.n[l]} (${T[l][k].toLowerCase()})`]))}); }));
+  SOFT.forEach(i => put("soft", l => T[l].g.soft, i));
+  SMOOTHIES.forEach(i => put("smoothie", l => T[l].g.smoothie, i));
+  return m;
+}
+/* État du panier : lignes connues, suppléments (jamais plus que de plats), total */
+function order(){
+  const lines = [];
+  for (const [key, it] of catalog()) if (cart.has(key)) lines.push({key, q: cart.get(key), ...it});
+  const ok = lines.filter(l => !l.out), nb = f => ok.filter(f).reduce((s, l) => s + l.q, 0);
+  const sets = nb(l => SETS.includes(l.c)), bf = nb(l => l.c === "breakfast");
+  const extras = [["fries", "oFries", sets], ["drink", "oDrink", sets], ["upgrade", "oUp", bf]].filter(x => x[2]).map(([k, n, max]) => ({k, n, max, q: Math.min(opts[k], max), p: EXTRAS[k]}));
+  return {lines, ok, extras, count: nb(() => true), daily: ok.some(l => l.p == null),
+    total: ok.reduce((s, l) => s + (l.p || 0) * l.q, 0) + extras.reduce((s, x) => s + x.p * x.q, 0)};
+}
+const totalText = o => o.daily ? (o.total ? `${price(o.total)} + ${T[lang].daily.toLowerCase()}` : T[lang].daily) : price(o.total);
+
+/* Jours et heures de retrait : 7 jours, tous les quarts d'heure, après le délai de préparation */
+function slots(){
+  const now = krabiNow(), out = [];
+  for (let d = 0; d <= 7; d++) {
+    const ymd = plusDays(now.ymd, d); if (!opensOn(ymd)) continue;
+    /* Délai compté depuis maintenant ; et depuis l'ouverture (1 h au plus) pour une commande passée la nuit */
+    const lead = ORDERS.lead / 60, min = Math.max(OPEN.from + Math.min(lead, 1), now.h + lead - 24 * d), times = [];
+    for (let q = Math.ceil(min * 4 - 1e-6); q / 4 <= OPEN.to - .25 + 1e-6; q++) times.push(q / 4);
+    if (times.length) out.push({ymd, d, times});
+  }
+  return out;
+}
+function fillSelect(el, list, keep){
+  el.innerHTML = list.map(([v, txt]) => `<option value="${esc(v)}">${esc(txt)}</option>`).join("");
+  if (list.some(([v]) => String(v) === keep)) el.value = keep;
+}
+/* Jour et heure choisis par le client ; sinon le premier créneau possible */
+const chosen = {day: "", time: ""};
+["day", "time"].forEach(k => $("#o-" + k).addEventListener("input", e => { chosen[k] = e.target.value; }));
+function renderSlots(){
+  const t = T[lang], all = slots(), day = $("#o-day"), time = $("#o-time");
+  fillSelect(day, all.map(s => [s.ymd, s.d < 2 ? cap(s.d ? t.tomorrow : t.today) : cap(dateText(s.ymd))]), chosen.day);
+  const cur = all.find(s => s.ymd === day.value);
+  fillSelect(time, (cur?.times || []).map(h => [h, hour(h) + (lang === "th" ? " น." : "")]), chosen.time);
+  day.disabled = time.disabled = !all.length;
+  if (!all.length) $("#o-err").textContent = t.oNoSlot;
+}
+
+function message(o){
+  const t = T[lang], out = [t.oHello], sep = lang === "fr" ? " : " : ": ";
+  let label = "";
+  o.ok.forEach(l => {
+    const g = l.label(lang);
+    if (g !== label) { out.push("", `*${g}*`); label = g; }
+    /* Nom français ajouté pour que la boulangerie s'y retrouve quelle que soit la langue du client */
+    out.push(`${l.q} × ${l.n[lang]}${l.n[lang] !== l.n.fr ? ` / ${l.n.fr}` : ""}${sep}${l.p == null ? t.daily.toLowerCase() : price(l.p * l.q)}`);
+  });
+  const ex = o.extras.filter(x => x.q);
+  if (ex.length) { out.push("", `*${t.oSet}*`); ex.forEach(x => out.push(`${x.q} × ${t[x.n]}${lang === "fr" ? "" : ` / ${T.fr[x.n]}`}${sep}${price(x.p * x.q)}`)); }
+  const day = $("#o-day").value, time = $("#o-time").value, name = $("#o-name").value.trim(), note = $("#o-note").value.trim();
+  out.push("", `*${t["o.total"]}${sep}${totalText(o)}*`, "");
+  if (day && time) out.push(t.oWhen.replace("{d}", () => dateText(day)).replace("{h}", hour(+time)));
+  if (name) out.push(t.oName.replace("{n}", () => name));
+  if (note) out.push(t.oNote.replace("{n}", () => note));
+  return out.join("\n");
+}
+function refreshLink(){
+  const wa = String(CONTACT.whatsapp || CONTACT.phone || "").replace(/[^0-9]/g, "");
+  $("#o-send").href = `https://wa.me/${wa}?text=${encodeURIComponent(message(order()))}`;
+}
+
+const stepper = (attr, key, name, q, max) => `<span class="step"><button type="button" ${attr}="${esc(key)}" data-d="-1" aria-label="${esc(T[lang].oLess.replace("{n}", () => name))}"${q ? "" : " disabled"}>−</button><b>${q}</b><button type="button" ${attr}="${esc(key)}" data-d="1" aria-label="${esc(T[lang].oMore.replace("{n}", () => name))}"${q < max ? "" : " disabled"}>+</button></span>`;
+function renderCart(){
+  const t = T[lang], o = order(), all = catalog(), on = !!ORDERS.on;
+  document.querySelectorAll("[data-order]").forEach(el => { el.hidden = !on; });
+  document.querySelectorAll("[data-add]").forEach(b => {
+    const q = cart.get(b.dataset.add) || 0, name = all.get(b.dataset.add)?.n[lang] || "";
+    b.innerHTML = q ? `<b>${q}</b>+` : "+";
+    b.classList.toggle("on", q > 0);
+    b.setAttribute("aria-label", t.oAdd.replace("{n}", () => name) + (q ? ", " + t.oIn.replace("{q}", q) : ""));
+  });
+  const has = on && o.lines.length > 0, label = `${esc(t["o.title"])} <span class="cart-btn__n">${o.count}</span>`;
+  $("#cart-btn").innerHTML = `${label} ${esc(totalText(o))}`; $("#cart-btn").hidden = !has;
+  $("#bar-cart").innerHTML = label; $("#bar-cart").hidden = !has;
+  $(".bar [data-c=whatsapp]").hidden = has;
+  $("#bar-cart").classList.toggle("btn--red", has); $("#bar-cart").classList.toggle("btn--line", !has);
+  $(".bar .btn[data-c=maps]").classList.toggle("btn--red", !has); $(".bar .btn[data-c=maps]").classList.toggle("btn--line", has);
+  bar.classList.toggle("has-cart", has);
+
+  $("#cart-empty").hidden = o.lines.length > 0; $("#cart-form").hidden = !o.lines.length;
+  /* Le bouton touché garde le focus après la mise à jour de la liste */
+  const f = document.activeElement, back = f?.closest?.("#cart-list") ? [f.dataset.k ? "k" : "x", f.dataset.k || f.dataset.x, f.dataset.d] : null;
+  $("#cart-list").innerHTML = o.lines.map(l => `
+    <li class="${l.out ? "is-out" : ""}"><div><b>${esc(l.n[lang])}</b><small>${esc(l.label(lang))}</small>${l.out ? `<span class="out">${esc(t.soldOut)}</span>` : ""}</div>
+      ${stepper("data-k", l.key, l.n[lang], l.q, l.out ? 0 : MAXQ)}<span class="price">${esc(l.p == null ? t.daily : price(l.p * l.q))}</span></li>`).join("") +
+    o.extras.map(x => `
+    <li class="extra"><div><b>${esc(t[x.n])}</b><small>+${esc(price(x.p))}</small></div>${stepper("data-x", x.k, t[x.n], x.q, x.max)}<span class="price">${x.q ? esc(price(x.p * x.q)) : ""}</span></li>`).join("");
+  if (back) { const same = [...document.querySelectorAll(`#cart-list [data-${back[0]}]`)].filter(b => b.dataset[back[0]] === back[1]); (same.find(b => b.dataset.d === back[2] && !b.disabled) || same.find(b => !b.disabled) || $("#cart-x")).focus(); }
+  $("#cart-total").textContent = totalText(o);
+  if (!on && $("#cart").open) $("#cart").close();
+  renderSlots(); refreshLink();
+}
+function change(key, d){
+  const q = Math.min(MAXQ, (cart.get(key) || 0) + d);
+  q > 0 ? cart.set(key, q) : cart.delete(key);
+  const o = order(); o.extras.forEach(x => { opts[x.k] = x.q; }); // suppléments jamais au-dessus du nombre de plats
+  for (const k in opts) if (!o.extras.some(x => x.k === k)) opts[k] = 0;
+  saveCart(); renderCart();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.add) { change(b.dataset.add, 1); $("#cart-live").textContent = b.getAttribute("aria-label"); }
+  else if (b.dataset.k) change(b.dataset.k, +b.dataset.d);
+  else if (b.dataset.x) { const x = order().extras.find(x => x.k === b.dataset.x); if (x) opts[x.k] = Math.max(0, Math.min(x.max, x.q + +b.dataset.d)); saveCart(); renderCart(); }
+  else if (b.dataset.openCart !== undefined) { $("#o-err").textContent = ""; renderCart(); $("#cart").showModal(); }
+});
+$("#cart-x").addEventListener("click", () => $("#cart").close());
+$("#cart").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$("#cart-form").addEventListener("submit", e => { e.preventDefault(); $("#o-send").click(); });
+$("#cart-form").addEventListener("input", () => { $("#o-err").textContent = ""; $("#o-name").removeAttribute("aria-invalid"); renderSlots(); refreshLink(); });
+/* Vérifie la commande avant d'ouvrir WhatsApp ou de copier */
+function check(){
+  const t = T[lang], day = $("#o-day").value, time = $("#o-time").value, err = (m, el) => { $("#o-err").textContent = m; el?.focus(); return false; };
+  $("#o-err").textContent = "";
+  if (!order().ok.length) return err(t.oErrEmpty);
+  const s = slots();
+  if (!s.length) return err(t.oNoSlot);
+  if (!s.find(x => x.ymd === day)?.times.includes(+time)) { renderSlots(); refreshLink(); return err(t.oErrTime, $("#o-time")); }
+  if (!$("#o-name").value.trim()) { $("#o-name").setAttribute("aria-invalid", "true"); return err(t.oErrName, $("#o-name")); }
+  refreshLink(); return true;
+}
+$("#o-send").addEventListener("click", e => { if (!check()) e.preventDefault(); });
+$("#o-copy").addEventListener("click", async e => {
+  if (!check()) return;
+  const b = e.currentTarget, t = T[lang];
+  try { await navigator.clipboard.writeText(message(order())); b.textContent = t.oCopied; } catch (x) { b.textContent = t.oNoCopy; }
+  setTimeout(() => { b.textContent = T[lang]["o.copy"]; }, 2500);
+});
+$("#o-clear").addEventListener("click", () => { if (!confirm(T[lang].oClear)) return; cart.clear(); for (const k in opts) opts[k] = 0; saveCart(); renderCart(); $("#cart-x").focus(); });
 
 setLang(pick());
 loadRemote();

@@ -190,6 +190,12 @@ input[type=date],input[type=time]{width:100%;border:1px solid var(--line);border
       <p class="muted" style="margin:12px 0 4px">Jours d'ouverture</p>
       <div class="days" id="days"></div>
       <p class="muted">Ces horaires changent partout sur le site : badge « Ouvert / Fermé », haut de page, tableau et bas de page, dans les 3 langues.</p>
+      <h2 style="margin-top:24px">Commande par WhatsApp</h2>
+      <label class="chk"><input id="o-on" type="checkbox"><span>Les clients peuvent commander depuis le site</span></label>
+      <div class="form2">
+        <div><label for="o-lead">Délai minimum avant le retrait (minutes)</label><input id="o-lead" type="number" min="0" max="1440" inputmode="numeric"></div>
+      </div>
+      <p class="muted">Les commandes arrivent sur le numéro WhatsApp ci-dessus. Répondez au client pour confirmer. Jours fermés et articles épuisés sont pris en compte tout seuls.</p>
       <h2 style="margin-top:24px">Suppléments (฿)</h2>
       <div class="form2">
         <div><label for="x-fries">Frites en formule</label><input id="x-fries" type="number" min="1" inputmode="numeric"></div>
@@ -209,7 +215,7 @@ input[type=date],input[type=time]{width:100%;border:1px solid var(--line);border
 </main>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" class="hidden-el">
 
-<script src="data.js"></script>
+<script src="data.js?v=3"></script>
 <script type="module">
 /* ---------- Réglages ----------
    API_KEY : clé web Firebase du projet « lasteat-web-creation » (publique par nature, la même
@@ -497,7 +503,7 @@ $("#import").addEventListener("click", async () => {
   L.COFFEE.forEach((c, i) => add("cafes", i, {name: c.n.fr, i18n: T(c.n), price: c.hot, priceCold: c.cold}));
   L.SOFT.forEach((s, i) => add("boissons", i, {name: s.n.fr, i18n: T(s.n), price: s.p}));
   L.SMOOTHIES.forEach((s, i) => add("smoothies", i, {name: s.n.fr, i18n: T(s.n), price: s.p}));
-  b.set(profileRef, {name: "Le Pain de Lily", photos: L.PHOTOS, contact: L.CONTACT, hours: L.OPEN, extras: L.EXTRAS, google: L.GOOGLE, updatedAt: serverTimestamp()}, {merge: true});
+  b.set(profileRef, {name: "Le Pain de Lily", photos: L.PHOTOS, contact: L.CONTACT, hours: L.OPEN, extras: L.EXTRAS, google: L.GOOGLE, orders: L.ORDERS, updatedAt: serverTimestamp()}, {merge: true});
   btn.disabled = true; $("#import-state").textContent = "Import…";
   try { await b.commit(); await loadAll(); }
   catch { const s = $("#import-state"); s.textContent = "L'import n'a pas marché : ce compte n'a peut-être pas le droit d'écrire."; s.classList.add("err"); btn.disabled = false; }
@@ -542,6 +548,8 @@ function renderInfos() {
   const x = {...window.LILY.EXTRAS, ...(profile.extras || {})}, g = {...window.LILY.GOOGLE, ...(profile.google || {})};
   for (const k in window.LILY.EXTRAS) $("#x-" + k).value = x[k];
   $("#g-rating").value = g.rating; $("#g-reviews").value = g.reviews;
+  const o = {...window.LILY.ORDERS, ...(profile.orders || {})};
+  $("#o-on").checked = o.on !== false; $("#o-lead").value = o.lead;
   const box = $("#days"); box.innerHTML = "";
   [1,2,3,4,5,6,0].forEach(d => {
     const l = document.createElement("label"); l.className = "chk";
@@ -563,9 +571,12 @@ $("#save-infos").addEventListener("click", async () => {
   for (const k in window.LILY.EXTRAS) extras[k] = Math.round(Number($("#x-" + k).value));
   if (Object.values(extras).some(v => !(v > 0))) return err("Les suppléments doivent être plus grands que 0.");
   if (!(google.rating >= 1 && google.rating <= 5) || !(google.reviews > 0)) return err("Vérifiez la note Google (de 1 à 5) et le nombre d'avis.");
+  const lead = Number($("#o-lead").value), orders = {on: $("#o-on").checked, lead: Math.round(lead)};
+  if ($("#o-lead").value.trim() === "" || !(lead >= 0 && lead <= 1440)) return err("Le délai avant le retrait doit être entre 0 et 1440 minutes.");
+  if (orders.on && contact.whatsapp.replace(/[^0-9]/g, "").length < 8) return err("Pour recevoir les commandes, il faut un numéro WhatsApp complet, avec l'indicatif du pays (66…).");
   try {
-    await setDoc(profileRef, {contact, hours, extras, google, updatedAt: serverTimestamp()}, {merge: true});
-    Object.assign(profile, {contact, hours, extras, google}); dirty.delete($("#infos-form"));
+    await setDoc(profileRef, {contact, hours, extras, google, orders, updatedAt: serverTimestamp()}, {merge: true});
+    Object.assign(profile, {contact, hours, extras, google, orders}); dirty.delete($("#infos-form"));
     st.textContent = "Enregistré ✓ Visible sur le site tout de suite."; st.classList.remove("err"); renderClosures();
   } catch { err("Pas enregistré : vérifiez la connexion internet."); }
 });

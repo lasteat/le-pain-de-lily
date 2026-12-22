@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Figtree:wght@400;500;600;700&family=Mitr:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
@@ -96,6 +96,7 @@
         <h2 data-i18n="counter.title">Le comptoir du jour</h2>
         <p data-i18n="counter.side">À la pièce, sur place ou à emporter. Venez tôt : les croissants partent vite.</p>
       </div>
+      <p class="how" data-order hidden><strong data-i18n="o.how1">Commandez par WhatsApp</strong> <span data-i18n="o.how2">Ajoutez vos articles avec +, choisissez l'heure, puis venez les chercher.</span></p>
       <ul class="goods" id="goods"></ul>
     </div>
   </section>
@@ -198,9 +199,43 @@
 <nav class="bar" aria-label="Actions">
   <a class="btn btn--red" data-c="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Pain+de+Lily+French+Bakery+Ao+Nang" target="_blank" rel="noopener" data-i18n="hero.directions">Itinéraire</a>
   <a class="btn btn--line" data-c="whatsapp" data-keep href="https://wa.me/66933922568" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="btn btn--line" type="button" id="bar-cart" data-open-cart hidden></button>
 </nav>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<!-- Commande par WhatsApp : bouton flottant (ordinateur) et panier -->
+<button class="btn btn--red cart-btn" type="button" id="cart-btn" data-open-cart hidden></button>
+<p class="sr" id="cart-live" aria-live="polite"></p>
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart__in">
+    <div class="cart__head">
+      <h2 id="cart-title" data-i18n="o.title">Ma commande</h2>
+      <button type="button" class="cart__x" id="cart-x" data-i18n-label="o.close" aria-label="Fermer">×</button>
+    </div>
+    <p class="cart__empty" id="cart-empty" data-i18n="o.empty">Votre commande est vide. Ajoutez des articles avec le bouton +.</p>
+    <form id="cart-form" novalidate>
+      <ul class="cart__list" id="cart-list"></ul>
+      <p class="cart__total"><span data-i18n="o.total">Total</span> <strong id="cart-total"></strong></p>
+      <fieldset class="cart__when">
+        <legend data-i18n="o.pickup">Retrait à la boulangerie</legend>
+        <div><label for="o-day" data-i18n="o.day">Jour</label><select id="o-day"></select></div>
+        <div><label for="o-time" data-i18n="o.hour">Heure</label><select id="o-time"></select></div>
+      </fieldset>
+      <label for="o-name" data-i18n="o.name">Votre prénom</label>
+      <input id="o-name" type="text" autocomplete="given-name" maxlength="40" required aria-describedby="o-err">
+      <label for="o-note" data-i18n="o.note">Un mot pour la boulangerie (facultatif)</label>
+      <textarea id="o-note" rows="2" maxlength="300" data-i18n-ph="o.notePh"></textarea>
+      <p class="cart__err" id="o-err" role="alert"></p>
+      <a class="btn btn--red cart__send" id="o-send" href="https://wa.me/66933922568" target="_blank" rel="noopener" data-i18n="o.send">Envoyer sur WhatsApp</a>
+      <p class="cart__help" data-i18n="o.help">Votre message s'ouvre tout prêt dans WhatsApp. Aucun paiement en ligne. La commande est confirmée quand la boulangerie vous répond.</p>
+      <div class="cart__more">
+        <button type="button" id="o-copy" data-i18n="o.copy">Copier le message</button>
+        <button type="button" id="o-clear" data-i18n="o.clear">Vider la commande</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
