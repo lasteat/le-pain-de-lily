@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Figtree:wght@400;500;600;700&family=Mitr:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
@@ -97,6 +97,10 @@
         <p data-i18n="counter.side">À la pièce, sur place ou à emporter. Venez tôt : les croissants partent vite.</p>
       </div>
       <p class="how" data-order hidden><strong data-i18n="o.how1">Commandez par WhatsApp</strong> <span data-i18n="o.how2">Ajoutez vos articles avec +, choisissez l'heure, puis venez les chercher.</span></p>
+      <div class="how how--grab" data-grab hidden>
+        <p><strong data-i18n="g.title">Livraison avec Grab</strong> <span class="on-phone" data-i18n="g.text">Commandez et payez dans l'application. Prix et frais de livraison affichés par Grab.</span><span class="on-pc" data-i18n="g.pc">Sur votre téléphone, cherchez « Le pain de lily » dans l'application Grab. Prix et frais de livraison affichés par Grab.</span></p>
+        <a class="btn btn--line on-phone" data-c="grab" href="https://app.grab.com/s/xKfh3nxg" target="_blank" rel="noopener" data-i18n="g.btn">Commander sur Grab</a>
+      </div>
       <ul class="goods" id="goods"></ul>
     </div>
   </section>
@@ -171,6 +175,7 @@
             <ul class="contact">
               <li><span data-i18n="visit.phone">Téléphone</span><a data-c="phone" href="tel:+66933922568">+66 93 392 2568</a></li>
               <li><span>WhatsApp</span><a data-c="whatsapp" href="https://wa.me/66933922568" target="_blank" rel="noopener">+66 93 392 2568</a></li>
+              <li data-grab hidden><span data-i18n="g.label">Livraison</span><a class="on-phone" data-c="grab" href="https://app.grab.com/s/xKfh3nxg" target="_blank" rel="noopener" data-i18n="g.btn">Commander sur Grab</a><b class="on-pc" data-i18n="g.app">« Le pain de lily » dans l'application Grab</b></li>
               <li><span>E-mail</span><a data-c="email" href="mailto:lepaindelily.krabi@gmail.com">lepaindelily.krabi@gmail.com</a></li>
               <li><span>Instagram</span><a data-c="instagram" href="https://www.instagram.com/lepaindelily/" target="_blank" rel="noopener">@lepaindelily</a></li>
               <li><span>Facebook</span><a data-c="facebook" href="https://www.facebook.com/profile.php?id=61590038306572" target="_blank" rel="noopener">Le Pain de Lily</a></li>
@@ -220,6 +225,7 @@
         <div><label for="o-day" data-i18n="o.day">Jour</label><select id="o-day"></select></div>
         <div><label for="o-time" data-i18n="o.hour">Heure</label><select id="o-time"></select></div>
       </fieldset>
+      <p class="cart__help cart__grab" data-grab hidden><span data-i18n="g.cart">Vous préférez être livré ?</span> <a class="on-phone" data-c="grab" href="https://app.grab.com/s/xKfh3nxg" target="_blank" rel="noopener" data-i18n="g.btn">Commander sur Grab</a><span class="on-pc" data-i18n="g.app">« Le pain de lily » dans l'application Grab</span></p>
       <label for="o-name" data-i18n="o.name">Votre prénom</label>
       <input id="o-name" type="text" autocomplete="given-name" maxlength="40" required aria-describedby="o-err">
       <label for="o-note" data-i18n="o.note">Un mot pour la boulangerie (facultatif)</label>
@@ -235,7 +241,7 @@
   </div>
 </dialog>
 
-<script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

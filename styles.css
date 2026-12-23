@@ -410,7 +410,17 @@ p{margin:0}
 /* Commande par WhatsApp : boutons +, bouton flottant et panier */
 .how{margin:0 0 32px;padding:14px 20px;border-radius:12px;background:var(--tint);color:var(--muted)}
 .how strong{color:var(--ink);margin-right:6px}
-.how[hidden],.btn[hidden],.cart [hidden]{display:none}
+.how--grab{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:-20px}
+.how--grab p{margin:0}
+.how--grab .btn{flex:none;min-height:46px;background:#fff}
+.how--grab .btn:hover{background:var(--ink)}
+.contact b{font-weight:700}
+.cart__grab a{color:var(--ink);font-weight:600}
+/* La page Grab de Lily ne s'ouvre que dans l'application, donc sur téléphone ou tablette */
+.on-pc{display:none}
+@media (hover:hover) and (pointer:fine){.on-pc{display:inline}.on-phone,.btn.on-phone{display:none}}
+@media (max-width:640px){.how--grab{flex-direction:column;align-items:stretch}}
+[data-grab][hidden],.how[hidden],.btn[hidden],.cart [hidden]{display:none}
 .price:has(.add){flex:none;display:inline-flex;align-items:center;gap:10px}
 .price:has(.add) small{margin-left:-4px}
 .add{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:38px;height:38px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:600 20px/1 var(--text);cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}

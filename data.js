@@ -85,6 +85,6 @@ const ORDERS = {on:true, lead:30};
 
 /* Photos des grandes parties du site (chemin d'un fichier ou adresse d'une photo envoyée dans l'admin) */
 const PHOTOS = {hero1:"photos/viennoiseries.jpg", hero2:"photos/hero-pains.jpg", breakfast:"photos/petit-dejeuner.jpg", shop:"photos/devanture.jpg", toast:"photos/avocado-toast.jpg", lunch1:"photos/sw-poulet.jpg", lunch2:"photos/pa-chorizo.jpg"};
-const CONTACT = {phone:"+66 93 392 2568", whatsapp:"66933922568", email:"lepaindelily.krabi@gmail.com", instagram:"lepaindelily", facebook:"https://www.facebook.com/profile.php?id=61590038306572", address:"342 Moo 2, Ao Nang, Krabi"};
+const CONTACT = {phone:"+66 93 392 2568", whatsapp:"66933922568", email:"lepaindelily.krabi@gmail.com", instagram:"lepaindelily", facebook:"https://www.facebook.com/profile.php?id=61590038306572", address:"342 Moo 2, Ao Nang, Krabi", grab:"https://app.grab.com/s/xKfh3nxg"};
 return {GOODS, BREAKFAST, LUNCH, COFFEE, SOFT, SMOOTHIES, OPEN, EXTRAS, GOOGLE, ORDERS, PHOTOS, CONTACT};
 })();

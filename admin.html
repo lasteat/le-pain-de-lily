@@ -180,6 +180,7 @@ input[type=date],input[type=time]{width:100%;border:1px solid var(--line);border
         <div><label for="c-email">E-mail</label><input id="c-email" type="email"></div>
         <div><label for="c-instagram">Instagram (sans @)</label><input id="c-instagram" type="text"></div>
         <div><label for="c-facebook">Page Facebook (adresse)</label><input id="c-facebook" type="url"></div>
+        <div><label for="c-grab">Livraison Grab (lien partagé depuis l'application, vide = pas affiché)</label><input id="c-grab" type="text" inputmode="url"></div>
         <div><label for="c-address">Adresse</label><input id="c-address" type="text"></div>
       </div>
       <h2 style="margin-top:24px">Horaires habituels</h2>
@@ -215,7 +216,7 @@ input[type=date],input[type=time]{width:100%;border:1px solid var(--line);border
 </main>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" class="hidden-el">
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script type="module">
 /* ---------- Réglages ----------
    API_KEY : clé web Firebase du projet « lasteat-web-creation » (publique par nature, la même
@@ -537,7 +538,7 @@ function renderSlots() {
 }
 
 /* ---------- Infos et horaires ---------- */
-const CK = ["phone","whatsapp","email","instagram","facebook","address"];
+const CK = ["phone","whatsapp","email","instagram","facebook","grab","address"];
 const toTime = h => String(Math.floor(h) % 24).padStart(2, "0") + ":" + String(Math.round((h % 1) * 60)).padStart(2, "0");
 const fromTime = v => { const [h, m] = v.split(":").map(Number); return h + (m || 0) / 60; };
 $("#infos-form").addEventListener("input", () => { dirty.add($("#infos-form")); const st = $("#infos-state"); st.textContent = "Pas encore enregistré"; st.classList.add("err"); });
@@ -563,6 +564,11 @@ $("#save-infos").addEventListener("click", async () => {
   CK.forEach(k => contact[k] = $("#c-" + k).value.trim());
   contact.instagram = contact.instagram.replace(/^@/, "");
   const err = t => { st.textContent = t; st.classList.add("err"); };
+  if (contact.grab) { // on peut coller tout le texte partagé par Grab : seul le lien est gardé
+    const m = contact.grab.match(/https:\/\/([a-z0-9-]+\.)*grab\.com\/\S+/i);
+    if (!m) return err("Le lien Grab doit ressembler à https://app.grab.com/s/… Laissez vide pour ne pas afficher la livraison.");
+    contact.grab = $("#c-grab").value = m[0];
+  }
   if (!$("#h-from").value || !$("#h-to").value) return err("Remplissez l'heure d'ouverture et de fermeture.");
   const hours = {from: fromTime($("#h-from").value), to: fromTime($("#h-to").value) || 24, days: [...document.querySelectorAll("#days input:checked")].map(i => Number(i.value))};
   if (hours.to <= hours.from) return err("L'heure de fermeture doit être après l'ouverture.");

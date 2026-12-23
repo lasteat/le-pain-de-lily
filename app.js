@@ -111,7 +111,8 @@ const T = {
 
 /* Textes de la commande par WhatsApp */
 const TO = {
-  fr: {"o.how1":"Commandez par WhatsApp","o.how2":"Ajoutez vos articles avec +, choisissez l'heure, puis venez les chercher.",
+  fr: {"g.title":"Livraison avec Grab","g.text":"Commandez et payez dans l'application. Prix et frais de livraison affichés par Grab.","g.pc":"Sur votre téléphone, cherchez « Le pain de lily » dans l'application Grab. Prix et frais de livraison affichés par Grab.","g.btn":"Commander sur Grab","g.label":"Livraison","g.app":"« Le pain de lily » dans l'application Grab","g.cart":"Vous préférez être livré ?",
+    "o.how1":"Commandez par WhatsApp","o.how2":"Ajoutez vos articles avec +, choisissez l'heure, puis venez les chercher.",
     "o.title":"Ma commande","o.close":"Fermer","o.empty":"Votre commande est vide. Ajoutez des articles avec le bouton +.","o.total":"Total",
     "o.pickup":"Retrait à la boulangerie","o.day":"Jour","o.hour":"Heure","o.name":"Votre prénom","o.note":"Un mot pour la boulangerie (facultatif)","o.notePh":"Boisson ou soda choisi, allergie, sans oignon…",
     "o.send":"Envoyer sur WhatsApp","o.help":"Votre message s'ouvre tout prêt dans WhatsApp. Aucun paiement en ligne. La commande est confirmée quand la boulangerie vous répond.",
@@ -119,7 +120,8 @@ const TO = {
     oAdd:"Ajouter : {n}", oLess:"Retirer un : {n}", oMore:"Ajouter un : {n}", oIn:"{q} dans la commande", oSet:"En formule", oFries:"Frites", oDrink:"Boisson (à préciser)", oUp:"Thé, cappuccino ou latte au lieu du café (à préciser)", 
     oNoSlot:"Aucun retrait possible dans les 7 prochains jours.", oErrName:"Écrivez votre prénom pour le retrait.", oErrTime:"Cette heure n'est plus possible. Choisissez-en une autre.", oErrEmpty:"Aucun article disponible dans votre commande.", oCopied:"Message copié ✓", oNoCopy:"La copie n'a pas marché.", oClear:"Vider la commande ?",
     oHello:"Bonjour Le Pain de Lily ! Je voudrais commander :", oWhen:"Retrait : {d} à {h}", oName:"Prénom : {n}", oNote:"Mot : {n}"},
-  en: {"o.how1":"Order on WhatsApp","o.how2":"Add items with +, choose a time, then come and pick them up.",
+  en: {"g.title":"Delivery with Grab","g.text":"Order and pay in the app. Prices and delivery fees are shown by Grab.","g.pc":"On your phone, search for “Le pain de lily” in the Grab app. Prices and delivery fees are shown by Grab.","g.btn":"Order on Grab","g.label":"Delivery","g.app":"“Le pain de lily” in the Grab app","g.cart":"Prefer delivery?",
+    "o.how1":"Order on WhatsApp","o.how2":"Add items with +, choose a time, then come and pick them up.",
     "o.title":"My order","o.close":"Close","o.empty":"Your order is empty. Add items with the + button.","o.total":"Total",
     "o.pickup":"Pick up at the bakery","o.day":"Day","o.hour":"Time","o.name":"Your first name","o.note":"A note for the bakery (optional)","o.notePh":"Choice of drink or soda, allergy, no onion…",
     "o.send":"Send on WhatsApp","o.help":"Your message opens in WhatsApp, ready to send. No online payment. Your order is confirmed once the bakery replies.",
@@ -127,7 +129,8 @@ const TO = {
     oAdd:"Add: {n}", oLess:"Remove one: {n}", oMore:"Add one: {n}", oIn:"{q} in your order", oSet:"Combo extras", oFries:"Fries", oDrink:"Drink (tell us which)", oUp:"Tea, cappuccino or latte instead of coffee (tell us which)", 
     oNoSlot:"No pick-up available in the next 7 days.", oErrName:"Please enter your first name for pick-up.", oErrTime:"That time is no longer available. Please choose another.", oErrEmpty:"None of the items in your order are available.", oCopied:"Message copied ✓", oNoCopy:"Copying did not work.", oClear:"Empty the order?",
     oHello:"Hello Le Pain de Lily! I would like to order:", oWhen:"Pick-up: {d} at {h}", oName:"Name: {n}", oNote:"Note: {n}"},
-  th: {"o.how1":"สั่งผ่าน WhatsApp","o.how2":"กด + เพื่อเพิ่มสินค้า เลือกเวลา แล้วมารับที่ร้าน",
+  th: {"g.title":"เดลิเวอรี่ผ่าน Grab","g.text":"สั่งและชำระเงินในแอป ราคาและค่าส่งแสดงใน Grab","g.pc":"ค้นหา “Le pain de lily” ในแอป Grab บนมือถือ ราคาและค่าส่งแสดงใน Grab","g.btn":"สั่งผ่าน Grab","g.label":"เดลิเวอรี่","g.app":"“Le pain de lily” ในแอป Grab","g.cart":"ต้องการให้จัดส่งใช่ไหม",
+    "o.how1":"สั่งผ่าน WhatsApp","o.how2":"กด + เพื่อเพิ่มสินค้า เลือกเวลา แล้วมารับที่ร้าน",
     "o.title":"รายการสั่งซื้อ","o.close":"ปิด","o.empty":"ยังไม่มีสินค้า กดปุ่ม + เพื่อเพิ่มสินค้า","o.total":"รวม",
     "o.pickup":"รับที่ร้าน","o.day":"วัน","o.hour":"เวลา","o.name":"ชื่อของคุณ","o.note":"ข้อความถึงร้าน (ไม่บังคับ)","o.notePh":"เครื่องดื่มที่เลือก อาหารที่แพ้ ไม่ใส่หัวหอม…",
     "o.send":"ส่งทาง WhatsApp","o.help":"ข้อความจะเปิดใน WhatsApp พร้อมส่ง ไม่มีการชำระเงินออนไลน์ คำสั่งซื้อจะยืนยันเมื่อร้านตอบกลับ",
@@ -334,6 +337,9 @@ addEventListener("scroll", () => document.querySelector(".top").classList.toggle
 function applyContact(){
   const c = CONTACT, tel = String(c.phone || "").replace(/[^+0-9]/g, ""), wa = String(c.whatsapp || tel).replace(/[^0-9]/g, "");
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Le Pain de Lily French Bakery " + (c.address || "Ao Nang"));
+  /* Livraison : affichée seulement si un lien Grab est rempli dans l'admin */
+  const grab = /^https:\/\/([a-z0-9-]+\.)*grab\.com\/\S+$/i.test(c.grab || "") ? c.grab : "";
+  document.querySelectorAll("[data-grab]").forEach(el => { el.hidden = !grab; });
   document.querySelectorAll("[data-c]").forEach(el => {
     const k = el.dataset.c;
     if (k === "phone") { el.href = "tel:" + tel; el.textContent = c.phone; }
@@ -341,6 +347,7 @@ function applyContact(){
     else if (k === "email") { el.href = "mailto:" + c.email; el.textContent = c.email; }
     else if (k === "instagram") { el.href = "https://www.instagram.com/" + c.instagram + "/"; el.textContent = "@" + c.instagram; }
     else if (k === "facebook") { el.href = c.facebook; }
+    else if (k === "grab" && grab) { el.href = grab; }
     else if (k === "address") { el.textContent = c.address; if (el.tagName === "A") el.href = maps; }
     else if (k === "maps") { el.href = maps; }
   });
